@@ -64,7 +64,8 @@
         }
         table.prod-table {
             width: 100%;
-            border-collapse: collapse;
+            border-collapse: separate; /* Required for sticky border rendering */
+            border-spacing: 0;
             min-width: 400px;
             margin-bottom: 20px;
         }
@@ -72,17 +73,36 @@
             border: 1px solid #3a3a4c;
             padding: 6px 10px;
             font-size: 13px;
+            background-color: #22222d; /* Solid background to prevent overlapping text while scrolling */
+        }
+        /* Sticky first column configuration */
+        table.prod-table th:first-child, 
+        table.prod-table td:first-child {
+            position: sticky;
+            left: 0;
+            z-index: 10;
+            background-color: #22222d; 
+            border-right: 2px solid #3a3a4c;
+            font-weight: bold;
+            min-width: 240px;
         }
         table.prod-table th {
-            left: 0;
             background-color: #00adb5;
             color: #fff;
             font-weight: bold;
             text-align: center;
         }
-        table.prod-table tr.header-row {
+        table.prod-table th:first-child {
+            background-color: #00adb5;
+            z-index: 11;
+        }
+        table.prod-table tr.header-row td {
             background-color: #2c2c38;
+            color: #ffb703;
             font-weight: bold;
+        }
+        table.prod-table tr.header-row td:first-child {
+            background-color: #2c2c38;
         }
         input[type='number'] {
             width: 75px;
@@ -233,7 +253,7 @@
 
         @media (max-width: 768px) {
             html {
-                font-size: 14px; /* Escala proporcionalmente todas las fuentes basadas en rem */
+                font-size: 14px;
             }
             body {
                 padding: 8px;
@@ -265,7 +285,7 @@
                 font-size: 0.8rem;
             }
             .carousel-card {
-                flex: 0 0 calc(50% - 5px); /* Muestra 2 tarjetas por fila en móviles medianos */
+                flex: 0 0 calc(50% - 5px);
                 font-size: 0.75rem;
                 min-height: 100px;
             }
@@ -276,10 +296,6 @@
             .btn {
                 padding: 6px 10px;
                 font-size: 0.75rem;
-            }
-
-            .split-layout {
-                flex-direction: column;
             }
             .sidebar {
                 flex: none;
@@ -341,7 +357,7 @@
                 </thead>
                 <tbody>
                     <!-- SECTION 1: LOGISTIC POINTS (LP) -->
-                    <tr class='header-row'><td colspan='100%' style='color: #ffb703;'>SECTION 1: LOGISTIC POINTS (LP)</td></tr>
+                    <tr class='header-row'><td colspan='100%'>SECTION 1: LOGISTIC POINTS (LP)</td></tr>
                     <tr><td>LP Carryover (from last turn)</td><td class='cell-container' data-row='lp_carryover'></td></tr>
                     <tr><td>LP Income</td><td class='cell-container' data-row='lp_income'></td></tr>
                     <tr><td>LP Maintenance</td><td class='cell-container' data-row='lp_maintenance'></td></tr>
@@ -351,7 +367,7 @@
                     <tr style='background-color:#2a2015;'><td><strong>Net LP Balance</strong></td><td class='calc-val' data-row='net_lp'>0</td></tr>
 
                     <!-- SECTION 2: RESEARCH POINTS (RP) -->
-                    <tr class='header-row'><td colspan='100%' style='color: #2ec4b6;'>SECTION 2: RESEARCH POINTS (RP)</td></tr>
+                    <tr class='header-row'><td colspan='100%'>SECTION 2: RESEARCH POINTS (RP)</td></tr>
                     <tr><td>RP Carryover (from last turn)</td><td class='cell-container' data-row='rp_carryover'></td></tr>
                     <tr><td>RP Income (Research Points)</td><td class='cell-container' data-row='rp_income'></td></tr>
                     <tr><td>Extra expenses (+ or -)</td><td class='cell-container' data-row='rp_extra_offset'></td></tr>
@@ -359,7 +375,7 @@
                     <tr style='background-color:#142c2c;'><td><strong>Remaining RP</strong></td><td class='calc-val' data-row='remaining_rp'>0</td></tr>
 
                     <!-- SECTION 3: CONSTRUCTION POINTS (CP) -->
-                    <tr class='header-row'><td colspan='100%' style='color: #00adb5;'>SECTION 3: CONSTRUCTION POINTS (CP)</td></tr>
+                    <tr class='header-row'><td colspan='100%'>SECTION 3: CONSTRUCTION POINTS (CP)</td></tr>
                     <tr><td>CP Carryover (from last turn)</td><td class='cell-container' data-row='cp_carryover'></td></tr>
                     <tr><td>Colony CP Income (Base)</td><td class='cell-container' data-row='cp_colony_base'></td></tr>
                     <tr><td>Minerals</td><td class='cell-container' data-row='cp_mineral_ext'></td></tr>
@@ -602,7 +618,6 @@
     function changeSelectedTurn() {
         const selector = document.getElementById('active-turn-selector');
         currentSelectedTurn = parseInt(selector.value);
-        calculateAndValidate;
         calculateAndValidate();
     }
 
