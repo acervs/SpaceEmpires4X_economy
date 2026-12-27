@@ -3,7 +3,7 @@
 <head>
     <meta charset='UTF-8'>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Space Empires IV Production Sheet Planner</title>
+    <title>Space Empires 4X Production Sheet Planner</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -28,25 +28,39 @@
         .split-layout {
             display: flex;
             gap: 20px;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
+            position: relative;
         }
         .sidebar {
+            flex: 0 0 300px;
+            width: 300px;
+            background-color: #22222d;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #3a3a4c;
+            height: fit-content;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+        .sidebar.collapsed {
+            flex: 0 0 0;
+            width: 0;
+            padding: 0;
+            margin: 0;
+            border: none;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .main-sheet {
             flex: 1;
             min-width: 300px;
             background-color: #22222d;
             padding: 15px;
             border-radius: 6px;
             border: 1px solid #3a3a4c;
-            height: fit-content;
-        }
-        .main-sheet {
-            flex: 3;
-            min-width: 600px;
-            background-color: #22222d;
-            padding: 15px;
-            border-radius: 6px;
-            border: 1px solid #3a3a4c;
             overflow-x: auto;
+            transition: all 0.3s ease;
         }
         table.prod-table {
             width: 100%;
@@ -119,6 +133,12 @@
         .btn-warning:hover {
             background-color: #d35400;
         }
+        .btn-info {
+            background-color: #9b59b6;
+        }
+        .btn-info:hover {
+            background-color: #8e44ad;
+        }
         .alert-box {
             margin-top: 15px;
             padding: 10px;
@@ -187,8 +207,7 @@
         }
         .prod-list-table th, .prod-list-table td {
             border-bottom: 1px solid #3a3a4c;
-            padding: 5px;
-            text-align: left;
+            padding: 5px;            text-align: left;
         }
         .carousel-btn {
             background: #00adb5;
@@ -212,7 +231,7 @@
             background-color: #2ecc71 !important;
             color: #fff !important;
         }
-        /* Tablets y móviles medianos */
+
         @media (max-width: 768px) {
             html {
                 font-size: 14px; /* Escala proporcionalmente todas las fuentes basadas en rem */
@@ -259,9 +278,21 @@
                 padding: 6px 10px;
                 font-size: 0.75rem;
             }
+
+            .split-layout {
+                flex-direction: column;
+            }
+            .sidebar {
+                flex: none;
+                width: 100%;
+            }
+            .sidebar.collapsed {
+                height: 0;
+                padding: 0;
+                border: none;
+                margin: 0;
+            }
         }
-
-
     </style>
 </head>
 <body>
@@ -269,6 +300,7 @@
     <div style='display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; gap:10px;'>
         <h1>Space Empires 4X - Production & Tech Planner</h1>
         <div style='display:flex; align-items:center; gap:10px; flex-wrap:wrap;'>
+            <button class='btn btn-info' onclick='toggleSidebar()'>Toggle Sidebar</button>
             <span>Turn:</span>
             <select id='active-turn-selector' onchange='changeSelectedTurn()' style='font-size:13px; background:#121216; color:#fff; border:1px solid #4f4f66; padding: 4px; border-radius:4px;'>
                 <option value='1'>Turn 1</option>
@@ -285,7 +317,7 @@
 
     <div class='split-layout'>
         <!-- Left Panel: Technology Levels / Prereqs -->
-        <div class='sidebar'>
+        <div class='sidebar' id='app-sidebar'>
             <h2>Empire Tech Status</h2>
             <div id='sidebar-techs'></div>
 
@@ -377,14 +409,18 @@
 </div>
 
 <script>
-    // 1. Structure holding costs and starting levels configured directly from the 'Technology Progress' sheet
-    // Technology names match the exact definitions inside the HTML application (e.g., 'Move' maps to 'Movement' in the sheet)
+    // Toggle sidebar function
+    function toggleSidebar() {
+        const sidebar = document.getElementById('app-sidebar');
+        sidebar.classList.toggle('collapsed');
+    }
+
     const techDatabase = {
         "Ship Size":             { startLvl: 1, costs: [10, 15, 20, 20, 20, 30] },
         "Attack":                { startLvl: 0, costs: [20, 30, 25, 10] },
         "Defense":               { startLvl: 0, costs: [20, 30, 25] },
         "Tactics":               { startLvl: 0, costs: [15, 15, 15] },
-        "Move":                  { startLvl: 1, costs: [20, 25, 25, 25, 20, 20] }, // Matches 'Movement' cost structure
+        "Move":                  { startLvl: 1, costs: [20, 25, 25, 25, 20, 20] },
         "Fighters":              { startLvl: 0, costs: [25, 20, 25, 25] },
         "Point Defense":         { startLvl: 0, costs: [20, 20, 20] },
         "Supply Range":          { startLvl: 1, costs: [10, 15, 15] },
@@ -413,30 +449,25 @@
     const techCosts = {};
     const techPrereqs = {};
 
-    // Populate startingTechs and techCosts dynamically from the database configuration
     techList.forEach(tech => {
         startingTechs[tech] = techDatabase[tech].startLvl;
         techCosts[tech] = {};
         techDatabase[tech].costs.forEach((cost, index) => {
-            // Sequential levels of tech represent level index starting from startingTechs level + 1
             techCosts[tech][startingTechs[tech] + index + 1] = cost;
         });
     });
 
-    // 2. Code that dynamically builds the techPrereqs mapping from the technology definitions
     techList.forEach(tech => {
         techPrereqs[tech] = {};
         const maxLevel = techDatabase[tech].costs.length + techDatabase[tech].startLvl;
         for (let lvl = 1; lvl <= maxLevel; lvl++) {
             techPrereqs[tech][lvl] = {};
             if (lvl > startingTechs[tech] + 1) {
-                // Must unlock sequential previous level first
                 techPrereqs[tech][lvl][tech] = lvl - 1;
             }
         }
     });
 
-    // Explicit custom overrides for multi-technology prerequisites
     techPrereqs["Advanced Construction"][1] = {
         "Ship Size": 3,
         "Ship Yard": 2
@@ -479,7 +510,7 @@
             "Fighter 4": {cost: 5, req: "Fighters", reqLvl: 4, type: "F4"},
             "Mines": {cost: 5, req: "Mines", reqLvl: 1, type: "Mines"},
             "Mine Sweeper": {cost: 5, req: "Mine Sweeper", reqLvl: 1, type: "SW"}
-        }
+        } 
     };
 
     let firstGrid = true;
@@ -572,13 +603,14 @@
     function changeSelectedTurn() {
         const selector = document.getElementById('active-turn-selector');
         currentSelectedTurn = parseInt(selector.value);
+        calculateAndValidate;
         calculateAndValidate();
     }
 
     function updateActiveTurnDropdown() {
         const selector = document.getElementById('active-turn-selector');
         selector.innerHTML = '';
-        for (let t = 1; t <= activeTurns; t++) {
+        for (let t = 1; t <= activeTurns; t++) { 
             if (finalizedTurns[t]) { continue; }
             const opt = document.createElement('option');
             opt.value = t;
@@ -739,7 +771,7 @@
                         lockReason = `Requires ${pTech} Lvl ${pLvl}`;
                         break;
                     }
-                }
+                } 
 
                 if (satisfiesPrereqs) {
                     const isFinalized = finalizedTurns[currentSelectedTurn];
@@ -888,7 +920,7 @@
         }
 
         turnProductions[turn].push({
-            id: prodIdCounter++,
+            id: prodIdCounter++, 
             name: shipName,
             qty: qty,
             costEach: costEach,
@@ -1086,12 +1118,10 @@
         alertBox.style.display = 'none';
         let errors = [];
 
-        // Remove previous highlight classes
         document.querySelectorAll('.active-column-highlight').forEach(el => {
             el.classList.remove('active-column-highlight');
         });
 
-        // Add highlight class dynamically to currentSelectedTurn table header
         const activeTh = document.getElementById(`th-turn-${currentSelectedTurn}`);
         if (activeTh) {
             activeTh.classList.add('active-column-highlight');
@@ -1210,7 +1240,6 @@
                 errors.push(`Turn ${t}: Total spent CP exceeds Net Available CP budget by ${Math.abs(finalRemainingCp)} CP.`);
             }
 
-            // Apply highlight class to cells of the currentSelectedTurn
             if (t === currentSelectedTurn) {
                 document.querySelectorAll(`[data-turn='${t}']`).forEach(el => {
                     el.classList.add('active-column-highlight');
