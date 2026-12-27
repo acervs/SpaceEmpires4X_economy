@@ -212,6 +212,56 @@
             background-color: #2ecc71 !important;
             color: #fff !important;
         }
+        /* Tablets y móviles medianos */
+        @media (max-width: 768px) {
+            html {
+                font-size: 14px; /* Escala proporcionalmente todas las fuentes basadas en rem */
+            }
+            body {
+                padding: 8px;
+            }
+            .container {
+                padding: 12px;
+                border-radius: 4px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            h2 {
+                font-size: 1.25rem;
+            }
+            h3 {
+                font-size: 1.1rem;
+            }
+            .split-layout {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .sidebar, .main-sheet {
+                min-width: 100%;
+                box-sizing: border-box;
+                padding: 12px;
+            }
+            table.prod-table th, table.prod-table td {
+                padding: 5px 8px;
+                font-size: 0.8rem;
+            }
+            .carousel-card {
+                flex: 0 0 calc(50% - 5px); /* Muestra 2 tarjetas por fila en móviles medianos */
+                font-size: 0.75rem;
+                min-height: 100px;
+            }
+            input[type='number'] {
+                width: 60px;
+                font-size: 0.8rem;
+            }
+            .btn {
+                padding: 6px 10px;
+                font-size: 0.75rem;
+            }
+        }
+
+
     </style>
 </head>
 <body>
