@@ -85,9 +85,12 @@
             background-color: #2c2c38;
             font-weight: bold;
         }
-        table.prod-table td.header-column {
+        table.prod-table td:first-child {
             position: sticky;
-	}
+            left: 0;
+            /* Make the top left corner cover the other column headers */
+            z-index: 2;
+        }
         input[type='number'] {
             width: 75px;
             background-color: #121216;
@@ -345,8 +348,8 @@
                 </thead>
                 <tbody>
                     <!-- SECTION 1: LOGISTIC POINTS (LP) -->
-                    <tr class='header-row'><td class='header-column' colspan='100%' style='color: #ffb703;'>SECTION 1: LOGISTIC POINTS (LP)</td></tr>
-                    <tr><td class='header-column'>LP Carryover (from last turn)</td><td class='cell-container' data-row='lp_carryover'></td></tr>
+                    <tr class='header-row'><td colspan='100%' style='color: #ffb703;'>SECTION 1: LOGISTIC POINTS (LP)</td></tr>
+                    <tr><td>LP Carryover (from last turn)</td><td class='cell-container' data-row='lp_carryover'></td></tr>
                     <tr><td>LP Income</td><td class='cell-container' data-row='lp_income'></td></tr>
                     <tr><td>LP Maintenance</td><td class='cell-container' data-row='lp_maintenance'></td></tr>
                     <tr><td>Turn Order Bid</td><td class='cell-container' data-row='lp_turn_bid'></td></tr>
