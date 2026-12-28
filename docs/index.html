@@ -283,6 +283,12 @@
                 padding: 5px 8px;
                 font-size: 0.8rem;
             }
+            table.prod-table th:first-child,
+            table.prod-table td:first-child {
+                min-width: 140px !important;
+                white-space: normal; /* Allows the row title to wrap to a new line */
+                word-break: break-word;
+            }            
             .carousel-card {
                 flex: 0 0 calc(50% - 5px);
                 font-size: 0.75rem;
@@ -306,6 +312,13 @@
                 border: none;
                 margin: 0;
             }
+        }
+        @media (max-width: 480px) {
+          table.prod-table th:first-child,
+          table.prod-table td:first-child {
+          min-width: 100px !important;
+          font-size: 0.7rem;
+          padding: 4px 6px;
         }
     </style>
 </head>
@@ -386,7 +399,7 @@
                     <!-- Standard static upgrades -->
                     <tr><td>Upgrades & Other CP Expenses</td><td class='cell-container' data-row='cp_upgrades'></td></tr>
                     <tr><td>Extra expenses (+ or -)</td><td class='cell-container' data-row='cp_extra_offset'></td></tr>
-                    <tr style='background-color:#2a1b1b;'><td><strong>Remaining CP (Before Dynamic Ships)</strong></td><td class='calc-val' data-row='remaining_cp_pre'>0</td></tr>
+                    <tr style='background-color:#2a1b1b;'><td><strong>Remaining CP (Before Ships)</strong></td><td class='calc-val' data-row='remaining_cp_pre'>0</td></tr>
                     <tr style='background-color:#341b1b;'><td><strong>Final Remaining CP (After Ships)</strong></td><td class='calc-val' data-row='remaining_cp'>0</td></tr>
                 </tbody>
                 </tbody>
