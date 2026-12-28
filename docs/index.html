@@ -350,7 +350,7 @@
             <table class='prod-table' id='production-matrix'>
                 <thead>
                     <tr id='header-turns-row'>
-                        <th >Line Item</th>
+                        <th style='width:100px;'>Line Item</th>
                         <th id='th-turn-1'>Turn 1</th>
                         <th id='th-turn-2'>Turn 2</th>
                     </tr>
@@ -359,7 +359,7 @@
                 <tbody>
                     <!-- SECTION 1: LOGISTIC POINTS (LP) -->
                     <tr class='header-row'><td>LOGISTIC (LP)</td></tr>
-                    <tr><td>LP Carryover (from last turn)</td><td class='cell-container' data-row='lp_carryover'></td></tr>
+                    <tr><td>LP Carryover</td><td class='cell-container' data-row='lp_carryover'></td></tr>
                     <tr><td>LP Income</td><td class='cell-container' data-row='lp_income'></td></tr>
                     <tr><td>LP Maintenance</td><td class='cell-container' data-row='lp_maintenance'></td></tr>
                     <tr><td>Turn Order Bid</td><td class='cell-container' data-row='lp_turn_bid'></td></tr>
@@ -369,7 +369,7 @@
 
                     <!-- SECTION 2: RESEARCH POINTS (RP) -->
                     <tr class='header-row'><td colspan='100%'>RESEARCH (RP)</td></tr>
-                    <tr><td>RP Carryover (from last turn)</td><td class='cell-container' data-row='rp_carryover'></td></tr>
+                    <tr><td>RP Carryover</td><td class='cell-container' data-row='rp_carryover'></td></tr>
                     <tr><td>RP Income (Research Points)</td><td class='cell-container' data-row='rp_income'></td></tr>
                     <tr><td>Extra expenses (+ or -)</td><td class='cell-container' data-row='rp_extra_offset'></td></tr>
                     <tr style='background-color:#1c2d1c;'><td><strong>Total RP Tech Spent (Dynamic)</strong></td><td class='calc-val' data-row='rp_tech_spend'>0</td></tr>
@@ -377,11 +377,11 @@
 
                     <!-- SECTION 3: CONSTRUCTION POINTS (CP) -->
                     <tr class='header-row'><td colspan='100%'>CONSTRUCTION (CP)</td></tr>
-                    <tr><td>CP Carryover (from last turn)</td><td class='cell-container' data-row='cp_carryover'></td></tr>
+                    <tr><td>CP Carryover</td><td class='cell-container' data-row='cp_carryover'></td></tr>
                     <tr><td>Colony CP Income (Base)</td><td class='cell-container' data-row='cp_colony_base'></td></tr>
                     <tr><td>Minerals</td><td class='cell-container' data-row='cp_mineral_ext'></td></tr>
                     <tr><td>Scrap / Other CP Revenue</td><td class='cell-container' data-row='cp_scrap'></td></tr>
-                    <tr style='background-color: #2b1b22;'><td><strong>Penalty CP (3x negative LP)</strong></td><td class='calc-val' data-row='cp_penalty_lp'>0</td></tr>
+                    <tr style='background-color: #2b1b22;'><td><strong>Penalty CP (3x -LP)</strong></td><td class='calc-val' data-row='cp_penalty_lp'>0</td></tr>
                     <tr style='background-color:#1c2d2d;'><td><strong>Net Available CP</strong></td><td class='calc-val' data-row='net_available_cp'>0</td></tr>
 
                     <!-- Standard static upgrades -->
