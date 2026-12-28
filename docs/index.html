@@ -65,7 +65,7 @@
         }
         table.prod-table {
             width: 100%;
-            border-collapse: separate; /* Required for sticky border rendering */
+            border-collapse: separate;
             border-spacing: 0;
             margin-bottom: 20px;
         }
@@ -73,15 +73,14 @@
             border: 1px solid #3a3a4c;
             padding: 6px 10px;
             font-size: 13px;
-            background-color: #22222d; /* Solid background to prevent overlapping text while scrolling */
+            background-color: #22222d;
         }
-        /* Sticky first column configuration */
-        table.prod-table th:first-child, 
+        table.prod-table th:first-child,
         table.prod-table td:first-child {
             position: sticky;
             left: 0;
             z-index: 10;
-            background-color: #22222d; 
+            background-color: #22222d;
             border-right: 2px solid #3a3a4c;
             font-weight: bold;
             min-width: 240px;
@@ -158,7 +157,7 @@
         .btn-info:hover {
             background-color: #8e44ad;
         }
-        .alert-box {
+        .alert-box { 
             margin-top: 15px;
             padding: 10px;
             border-radius: 4px;
@@ -175,7 +174,6 @@
             color: white;
             border-left: 5px solid #27ae60;
         }
-        /* Carousels and Lists */
         .carousel-container {
             background-color: #121216;
             padding: 12px;
@@ -226,9 +224,10 @@
         }
         .prod-list-table th, .prod-list-table td {
             border-bottom: 1px solid #3a3a4c;
-            padding: 5px;            text-align: left;
+            padding: 5px;
+            text-align: left;
         }
-        .carousel-btn {
+        .carousel-btn { 
             background: #00adb5;
             border: none;
             color: #fff;
@@ -236,13 +235,12 @@
             font-size: 18px;
             padding: 5px 12px;
             cursor: pointer;
-            border-radius: 4px;
+            border-radius: 4px; 
             user-select: none;
         }
         .carousel-btn:hover {
             background: #008f95;
         }
-        /* Clear green background helper for the active turn column highlight */
         .active-column-highlight {
             background-color: rgba(46, 204, 113, 0.15) !important;
         }
@@ -262,15 +260,9 @@
                 padding: 12px;
                 border-radius: 4px;
             }
-            h1 {
-                font-size: 1.5rem;
-            }
-            h2 {
-                font-size: 1.25rem;
-            }
-            h3 {
-                font-size: 1.1rem;
-            }
+            h1 { font-size: 1.5rem; }
+            h2 { font-size: 1.25rem; }
+            h3 { font-size: 1.1rem; }
             .split-layout {
                 flex-direction: column;
                 gap: 15px;
@@ -287,9 +279,9 @@
             table.prod-table th:first-child,
             table.prod-table td:first-child {
                 min-width: 140px !important;
-                white-space: normal; /* Allows the row title to wrap to a new line */
+                white-space: normal;
                 word-break: break-word;
-            }            
+            }
             .carousel-card {
                 flex: 0 0 calc(50% - 5px);
                 font-size: 0.75rem;
@@ -317,9 +309,10 @@
         @media (max-width: 480px) {
           table.prod-table th:first-child,
           table.prod-table td:first-child {
-          min-width: 100px !important;
-          font-size: 0.7rem;
-          padding: 4px 6px;
+              min-width: 100px !important;
+              font-size: 0.7rem;
+              padding: 4px 6px;
+          }
         }
     </style>
 </head>
@@ -344,11 +337,9 @@
     </div>
 
     <div class='split-layout'>
-        <!-- Left Panel: Technology Levels / Prereqs -->
         <div class='sidebar' id='app-sidebar'>
             <h2>Empire Tech Status</h2>
             <div id='sidebar-techs'></div>
-
             <h3 style='margin-top:20px;'>Production & Research Rules</h3>
             <p style='font-size:12px; color:#aaa; line-height:1.4;'>
                 <strong>1. LP:</strong> Negative LP yields a <strong>3x CP Penalty</strong>.<br>
@@ -358,7 +349,6 @@
             </p>
         </div>
 
-        <!-- Right Panel: Multi-column Economic Sheet -->
         <div class='main-sheet'>
             <table class='prod-table' id='production-matrix'>
                 <thead>
@@ -369,8 +359,6 @@
                     </tr>
                 </thead>
                 <tbody>
-                <tbody>
-                    <!-- SECTION 1: LOGISTIC POINTS (LP) -->
                     <tr class='header-row'><td>LOGISTIC (LP)</td></tr>
                     <tr><td>LP Carryover</td><td class='cell-container' data-row='lp_carryover'></td></tr>
                     <tr><td>LP Income</td><td class='cell-container' data-row='lp_income'></td></tr>
@@ -380,7 +368,6 @@
                     <tr><td>Extra expenses (+ or -)</td><td class='cell-container' data-row='lp_extra_offset'></td></tr>
                     <tr style='background-color:#2a2015;'><td><strong>Net LP Balance</strong></td><td class='calc-val' data-row='net_lp'>0</td></tr>
 
-                    <!-- SECTION 2: RESEARCH POINTS (RP) -->
                     <tr class='header-row'><td colspan='100%'>RESEARCH (RP)</td></tr>
                     <tr><td>RP Carryover</td><td class='cell-container' data-row='rp_carryover'></td></tr>
                     <tr><td>RP Income (Research Points)</td><td class='cell-container' data-row='rp_income'></td></tr>
@@ -388,7 +375,6 @@
                     <tr style='background-color:#1c2d1c;'><td><strong>Total RP Tech Spent (Dynamic)</strong></td><td class='calc-val' data-row='rp_tech_spend'>0</td></tr>
                     <tr style='background-color:#142c2c;'><td><strong>Remaining RP</strong></td><td class='calc-val' data-row='remaining_rp'>0</td></tr>
 
-                    <!-- SECTION 3: CONSTRUCTION POINTS (CP) -->
                     <tr class='header-row'><td colspan='100%'>CONSTRUCTION (CP)</td></tr>
                     <tr><td>CP Carryover</td><td class='cell-container' data-row='cp_carryover'></td></tr>
                     <tr><td>Colony CP Income (Base)</td><td class='cell-container' data-row='cp_colony_base'></td></tr>
@@ -397,16 +383,13 @@
                     <tr style='background-color: #2b1b22;'><td><strong>Penalty CP (3x -LP)</strong></td><td class='calc-val' data-row='cp_penalty_lp'>0</td></tr>
                     <tr style='background-color:#1c2d2d;'><td><strong>Net Available CP</strong></td><td class='calc-val' data-row='net_available_cp'>0</td></tr>
 
-                    <!-- Standard static upgrades -->
                     <tr><td>Upgrades & Other CP Expenses</td><td class='cell-container' data-row='cp_upgrades'></td></tr>
                     <tr><td>Extra expenses (+ or -)</td><td class='cell-container' data-row='cp_extra_offset'></td></tr>
                     <tr style='background-color:#2a1b1b;'><td><strong>Remaining CP (Before Ships)</strong></td><td class='calc-val' data-row='remaining_cp_pre'>0</td></tr>
                     <tr style='background-color:#341b1b;'><td><strong>Final Remaining CP (After Ships)</strong></td><td class='calc-val' data-row='remaining_cp'>0</td></tr>
                 </tbody>
-                </tbody>
             </table>
 
-            <!-- TECHNOLOGY RESEARCH CAROUSEL (3-CARD SLIDER) -->
             <div class='carousel-container'>
                 <h3>Technology Research</h3>
                 <p style='font-size: 11px; color: #888; margin-bottom: 8px;'>Add technologies directly to the selected active turn. Showing next available level per tech.</p>
@@ -417,10 +400,9 @@
                 </div>
             </div>
 
-            <!-- SHIP PRODUCTION DYNAMIC BUILDER -->
             <div class='carousel-container'>
                 <h3>Available Constructions</h3>
-                <p style='font-size: 11px; color: #888; margin-bottom: 8px;'>Only ships matching current requirements are shown as active. Updated if you buy tech this turn. </p>
+                <p style='font-size: 11px; color: #888; margin-bottom: 8px;'>Only ships matching current requirements are shown as active. Updated if you buy tech this turn.</p>
                 <div class='carousel-wrapper-outer'>
                     <button class='carousel-btn' onclick='scrollShips(-1)'>&#10094;</button>
                     <div id='carousel-items-list' class='carousel-items'></div>
@@ -439,7 +421,6 @@
 </div>
 
 <script>
-    // Toggle sidebar function
     function toggleSidebar() {
         const sidebar = document.getElementById('app-sidebar');
         sidebar.classList.toggle('collapsed');
@@ -494,7 +475,7 @@
             techPrereqs[tech][lvl] = {};
             if (lvl > startingTechs[tech] + 1) {
                 techPrereqs[tech][lvl][tech] = lvl - 1;
-            }
+            } 
         }
     });
 
@@ -516,7 +497,7 @@
             "Dreadnaught": {cost: 24, req: "Ship Size", reqLvl: 6, type: "BB"},
             "Titan": {cost: 32, req: "Ship Size", reqLvl: 7, type: "TN"},
             "Transport": {cost: 6, req: "Ship Size", reqLvl: 1, type: "Tran"},
-            "Base": {cost: 12, req: "Ship Size", reqLvl: 1, type: "Base"},
+            "Base": {cost: 12, req: "Ship Size", reqLvl: 2, type: "Base"},
             "Starbase": {cost: 24, req: "Ship Size", reqLvl: 1, type: "Starbase"},
             "Defense Sat": {cost: 6, req: "Ship Size", reqLvl: 1, type: "DefSat"},
             "Colony Ship": {cost: 8, req: "Ship Size", reqLvl: 1, type: "CO"},
@@ -540,7 +521,7 @@
             "Fighter 4": {cost: 5, req: "Fighters", reqLvl: 4, type: "F4"},
             "Mines": {cost: 5, req: "Mines", reqLvl: 1, type: "Mines"},
             "Mine Sweeper": {cost: 5, req: "Mine Sweeper", reqLvl: 1, type: "SW"}
-        } 
+        }
     };
 
     let firstGrid = true;
@@ -639,7 +620,7 @@
     function updateActiveTurnDropdown() {
         const selector = document.getElementById('active-turn-selector');
         selector.innerHTML = '';
-        for (let t = 1; t <= activeTurns; t++) { 
+        for (let t = 1; t <= activeTurns; t++) {
             if (finalizedTurns[t]) { continue; }
             const opt = document.createElement('option');
             opt.value = t;
@@ -714,6 +695,17 @@
     function getTechLevelAtTurnStart(techName, turn) {
         let currentLvl = startingTechs[techName] || 0;
         for (let t = 1; t < turn; t++) {
+            const res = turnResearch[t];
+            if (res && res.techName === techName) {
+                currentLvl = Math.max(currentLvl, res.level);
+            }
+        }
+        return currentLvl;
+    }
+
+    function getTechLevelAtTurnEnd(techName, turn) {
+        let currentLvl = startingTechs[techName] || 0;
+        for (let t = 1; t <= turn; t++) {
             const res = turnResearch[t];
             if (res && res.techName === techName) {
                 currentLvl = Math.max(currentLvl, res.level);
@@ -800,7 +792,7 @@
                         lockReason = `Requires ${pTech} Lvl ${pLvl}`;
                         break;
                     }
-                } 
+                }
 
                 if (satisfiesPrereqs) {
                     const isFinalized = finalizedTurns[currentSelectedTurn];
@@ -820,13 +812,50 @@
                         <span style='font-size:11px; color:#555;'>Cost: ${cost} RP</span><br>
                         <span style='font-size:10px; color:#e74c3c;'>${lockReason || 'Prereq locked'}</span>
                     `;
-                }
+                } 
             }
             container.appendChild(card);
         });
     }
 
-    function tryResearchTech(techName, level, cost) {
+    function renderCarousel() {
+        const container = document.getElementById('carousel-items-list');
+        container.innerHTML = '';
+        let createdCard = 0;
+        let cardLimitDisplayed = 3;
+
+        for (let [shipName, config] of Object.entries(gameRules.ships)) {
+            const currentTechLvl = getTechLevelAtTurnEnd(config.req, currentSelectedTurn);
+            const meetsRequirement = currentTechLvl >= config.reqLvl;
+            let maxShipDisplayed = currentShipIndex + cardLimitDisplayed;
+
+            if (meetsRequirement) {
+                const isFinalized = finalizedTurns[currentSelectedTurn];
+                const card = document.createElement('div');
+                card.className = 'carousel-card';
+                card.innerHTML = `
+                    <strong style='color:#00adb5;'>${shipName}</strong><br>
+                    <span style='font-size:11px;'>Cost: ${config.cost} CP</span><br>
+                    <span style='font-size:11px;'>Req: ${config.req} >= ${config.reqLvl}</span><br>
+                    <div style='margin-top:6px;'>
+                        <input type='number' id='qty-${shipName}' min='1' value='1' style='width:40px; font-size:11px; padding:1px;'>
+                        <span style='font-size:11px; margin-left: 5px; color: #888;'>Turn ${currentSelectedTurn}</span>
+                    </div>
+                    <button class='btn' style='margin-top:6px; padding:2px 8px; font-size:10px;'
+                        ${isFinalized ? 'disabled' : ''}
+                        onclick='tryAddShip("${shipName}")'>Add to List</button>
+                `;
+                if ((createdCard >= currentShipIndex) && (createdCard < maxShipDisplayed)) {
+                    container.appendChild(card);
+                } else if (createdCard >= maxShipDisplayed) {
+                    break;
+                }
+                createdCard++;
+            }
+        }
+    }
+
+    function tryResearchTech(techName, level, cost) { 
         const turn = currentSelectedTurn;
         if (finalizedTurns[turn]) {
             alert("Cannot add research to a saved/finalized turn!");
@@ -852,7 +881,7 @@
         calculateAndValidate();
     }
 
-    function removeResearch(turn) {
+    function removeResearch(turn) { 
         if (finalizedTurns[turn]) {
             alert("Cannot modify a saved/finalized turn!");
             return;
@@ -862,69 +891,19 @@
     }
 
     const shipList = Object.keys(gameRules.ships);
-    function scrollShips(dir) {
+    function scrollShips(dir) { 
         currentShipIndex += dir;
         if (currentShipIndex < 0) currentShipIndex = 0;
         if (currentShipIndex > shipList.length - 3) currentShipIndex = shipList.length - 3;
         renderCarousel();
     }
 
-    function renderCarousel() {
-        const container = document.getElementById('carousel-items-list');
-        container.innerHTML = '';
-        let createdCard = 0;
-        let cardLimitDisplayed = 3;
-
-        for (let [shipName, config] of Object.entries(gameRules.ships)) {
-            let optionsHtml = '';
-            let reqHTML = '';
-            for (let t = 1; t <= activeTurns; t++) {
-                const currentTechLvl = getTechLevelAtTurnStart(config.req, t);
-                if (currentTechLvl >= config.reqLvl) {
-                    if (finalizedTurns[t]) { continue; };
-                    optionsHtml += `<option value='${t}'>Turn ${t}</option>`;
-                    reqHTML = `${config.req} >= ${config.reqLvl}`;
-                }
-            }
-
-            let maxShipDisplayed = currentShipIndex + cardLimitDisplayed;
-
-            if (optionsHtml !== '') {
-                const isFinalized = finalizedTurns[currentSelectedTurn];
-                const card = document.createElement('div');
-                card.className = 'carousel-card';
-                card.innerHTML = `
-                    <strong style='color:#00adb5;'>${shipName}</strong><br>
-                    <span style='font-size:11px;'>Cost: ${config.cost} CP</span><br>
-                    <span style='font-size:11px;'>Req: ${reqHTML}</span><br>
-                    <div style='margin-top:6px;'>
-                        <input type='number' id='qty-${shipName}' min='1' value='1' style='width:40px; font-size:11px; padding:1px;'>
-                        <select id='target-turn-${shipName}' style='font-size:11px; background:#121216; color:#fff; border:1px solid #4f4f66; border-radius:3px;'>
-                            ${optionsHtml}
-                        </select>
-                    </div>
-                    <button class='btn' style='margin-top:6px; padding:2px 8px; font-size:10px;'
-                        ${isFinalized ? 'disabled' : ''}
-                        onclick='tryAddShip("${shipName}")'>Add to List</button>
-                `;
-                if ( (createdCard >= currentShipIndex) && (createdCard < maxShipDisplayed ) ) {
-                  container.appendChild(card);
-                }
-                else if (createdCard >= maxShipDisplayed ) {
-                  break;
-                }
-                createdCard++;
-            }
-        }
-    }
-
     function tryAddShip(shipName) {
         const qtyEl = document.getElementById(`qty-${shipName}`);
-        const turnEl = document.getElementById(`target-turn-${shipName}`);
-        if (!qtyEl || !turnEl) return;
+        if (!qtyEl) return;
 
         const qty = parseInt(qtyEl.value) || 0;
-        const turn = parseInt(turnEl.value) || 1;
+        const turn = currentSelectedTurn;
 
         if (finalizedTurns[turn]) {
             alert(`Cannot modify Turn ${turn} as it has already been saved and finalized!`);
@@ -949,7 +928,7 @@
         }
 
         turnProductions[turn].push({
-            id: prodIdCounter++, 
+            id: prodIdCounter++,
             name: shipName,
             qty: qty,
             costEach: costEach,
@@ -985,22 +964,27 @@
             const isFinalized = finalizedTurns[t];
 
             if (items.length === 0) {
-                prodRowsHtml = `<tr><td colspan='4' style='color:#666; font-style:italic;'>No custom ship production lines active.</td></tr>`;
+                prodRowsHtml = `<tr><td colspan='${isFinalized ? 3 : 4}' style='color:#666; font-style:italic;'>No custom ship production lines active.</td></tr>`;
             } else {
                 items.forEach(item => {
                     sumCostCP += item.totalCost;
+                    let actionBtnCell = '';
+                    if (!isFinalized) {
+                        actionBtnCell = `
+                            <td>
+                                <button class='btn btn-danger' style='padding:1px 5px; font-size:10px;'
+                                    onclick='removeProductionEntry(${t}, ${item.id})'>
+                                    Remove
+                                </button>
+                            </td>
+                        `;
+                    }
                     prodRowsHtml += `
                         <tr>
                             <td><strong>${item.name}</strong></td>
                             <td>${item.qty} units @ ${item.costEach} CP</td>
                             <td style='color:#00adb5; font-weight:bold;'>${item.totalCost} CP</td>
-                            <td>
-                                <button class='btn btn-danger' style='padding:1px 5px; font-size:10px;'
-                                    ${isFinalized ? 'disabled style="opacity:0.5;"' : ''}
-                                    onclick='removeProductionEntry(${t}, ${item.id})'>
-                                    Remove
-                                </button>
-                            </td>
+                            ${actionBtnCell}
                         </tr>
                     `;
                 });
@@ -1012,14 +996,15 @@
                 researchHtml = `
                     <div style='background-color:#1c2d1c; padding:8px; border-radius:4px; margin-top:6px; display:flex; justify-content:space-between; align-items:center;'>
                         <span><strong>Research Project:</strong> ${activeRes.techName} Level ${activeRes.level} (${activeRes.cost} RP)</span>
+                        ${!isFinalized ? `
                         <button class='btn btn-danger' style='padding:1px 6px; font-size:10px;'
-                            ${isFinalized ? 'disabled style="opacity:0.5;"' : ''}
                             onclick='removeResearch(${t})'>
                             Cancel Research
                         </button>
+                        ` : ''}
                     </div>
                 `;
-            } else {
+            } else { 
                 researchHtml = `<div style='color:#666; font-style:italic; margin-top:6px; font-size:12px;'>No active research planned this turn.</div>`;
             }
 
@@ -1031,7 +1016,7 @@
                             <th>Ship Model</th>
                             <th>Quantity & Unit Cost</th>
                             <th>Subtotal</th>
-                            <th>Action</th>
+                            ${!isFinalized ? '<th>Action</th>' : ''}
                         </tr>
                     </thead>
                     <tbody>
@@ -1040,7 +1025,7 @@
                 </table>
                 ${researchHtml}
             `;
-            container.appendChild(listDiv);
+            container.appendChild(listDiv); 
         }
     }
 
@@ -1142,7 +1127,7 @@
         reader.readAsText(file);
     }
 
-    function calculateAndValidate() {
+    function calculateAndValidate() { 
         const alertBox = document.getElementById('validation-alert');
         alertBox.style.display = 'none';
         let errors = [];
@@ -1156,7 +1141,37 @@
             activeTh.classList.add('active-column-highlight');
         }
 
+        const rowsToScan = [
+            'lp_carryover', 'lp_income', 'lp_maintenance', 'lp_turn_bid', 'lp_placed_colony', 'lp_extra_offset',
+            'rp_carryover', 'rp_income', 'rp_extra_offset',
+            'cp_carryover', 'cp_colony_base', 'cp_mineral_ext', 'cp_scrap', 'cp_upgrades', 'cp_extra_offset'
+        ];
+
         for (let t = 1; t <= activeTurns; t++) {
+            const isFinalized = finalizedTurns[t] === true;
+
+            rowsToScan.forEach(rowId => {
+                const el = document.getElementById(`input-${rowId}-${t}`);
+                if (el) {
+                    const isCarryoverRow = (rowId === 'lp_carryover' || rowId === 'rp_carryover' || rowId === 'cp_carryover');
+                    if (isFinalized) {
+                        el.disabled = true;
+                        el.style.backgroundColor = '#15151a';
+                        el.style.color = '#555';
+                    } else {
+                        if (isCarryoverRow && t > 1) {
+                            el.disabled = true;
+                            el.style.backgroundColor = '#22222d';
+                            el.style.color = '#888';
+                        } else {
+                            el.disabled = false;
+                            el.style.backgroundColor = '#121216';
+                            el.style.color = '#00adb5';
+                        }
+                    }
+                }
+            });
+
             if (t > 1) {
                 const prevNetLp = parseInt(document.getElementById(`net_lp_hidden_${t-1}`)?.value || 0);
                 setVal('lp_carryover', t, prevNetLp);
@@ -1236,7 +1251,7 @@
             const cpScrap = getVal('cp_scrap', t);
             const cpExtra = getVal('cp_extra_offset', t);
 
-            const netAvailableCp = (cpCarryover + cpColonyBase + cpMineralExt + cpScrap) - (lpPenalty + cpExtra);
+            const netAvailableCp = (cpCarryover + cpColonyBase + cpMineralExt + cpScrap) - (lpPenalty + cpExtra); 
             setCalcVal('net_available_cp', t, netAvailableCp);
 
             const cpUpgrades = getVal('cp_upgrades', t);
