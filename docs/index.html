@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -327,12 +328,12 @@
     <div style='display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; gap:10px;'>
         <h1>Space Empires 4X - Production & Tech Planner</h1>
         <div style='display:flex; align-items:center; gap:10px; flex-wrap:wrap;'>
-            <button class='btn btn-info' onclick='toggleSidebar()'>Toggle Sidebar</button>
             <span>Turn:</span>
             <select id='active-turn-selector' onchange='changeSelectedTurn()' style='font-size:13px; background:#121216; color:#fff; border:1px solid #4f4f66; padding: 4px; border-radius:4px;'>
                 <option value='1'>Turn 1</option>
                 <option value='2'>Turn 2</option>
             </select>
+            <button class='btn btn-info' onclick='toggleSidebar()'>Toggle Sidebar</button>
             <button class='btn btn-secondary' onclick='resetCurrentTurn()'>Reset Current Turn</button>
             <button class='btn btn-success' onclick='saveAndAdvanceTurn()'>Save &amp; Next Turn</button>
             <button class='btn' onclick='addNewTurn()'>+ Add Turn Column</button>
@@ -1297,6 +1298,7 @@
 
     buildGrid(1, activeTurns);
     renderSidebarTech();
+    toggleSidebar();
     calculateAndValidate();
 </script>
 </body>
