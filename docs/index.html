@@ -21,7 +21,7 @@
             border-radius: 8px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.6);
         }
-        h1, h2, h3 {
+        h1, h2, h3 { 
             color: #00adb5;
             margin-top: 0;
             margin-bottom: 10px;
@@ -124,7 +124,7 @@
             font-size: 12px;
             transition: 0.2s;
         }
-        .btn:hover {
+        .btn:hover { 
             background-color: #008f95;
         }
         .btn-danger {
@@ -451,8 +451,9 @@
         "Missile Boats":         { startLvl: 0, costs: [15] },
         "Jamming":               { startLvl: 0, costs: [15, 20] },
         "Fast BC":               { startLvl: 0, costs: [15] },
+        "Shield Projector":      { startLvl: 0, costs: [20] },
         "Tractor Beam":          { startLvl: 0, costs: [15] },
-        "Shield Projector":      { startLvl: 0, costs: [20] }
+        "Final tech":            { startLvl: 0, costs: [10000] }
     };
 
     const techList = Object.keys(techDatabase);
@@ -480,47 +481,59 @@
     });
 
     techPrereqs["Advanced Construction"][1] = {
-        "Ship Size": 3,
-        "Ship Yard": 2
-    };
+        "Ship Size": 4,
+            };
     techPrereqs["Shield Projector"][1] = {
-        "Defense": 3
+        "Advanced Construction": 1,
+    };
+    techPrereqs["Tractor Beam"][1] = {
+        "Advanced Construction": 1,
     };
 
+    // Configuración con soporte nativo de Requisitos Múltiples ('reqs')
     const gameRules = {
         ships: {
-            "Scout": {cost: 6, req: "Ship Size", reqLvl: 1, type: "SC"},
-            "Destroyer": {cost: 9, req: "Ship Size", reqLvl: 2, type: "DD"},
-            "Cruiser": {cost: 12, req: "Ship Size", reqLvl: 3, type: "CA"},
-            "Battlecruiser": {cost: 15, req: "Ship Size", reqLvl: 4, type: "BC"},
-            "Battleship": {cost: 20, req: "Ship Size", reqLvl: 5, type: "BB"},
-            "Dreadnaught": {cost: 24, req: "Ship Size", reqLvl: 6, type: "BB"},
-            "Titan": {cost: 32, req: "Ship Size", reqLvl: 7, type: "TN"},
-            "Transport": {cost: 6, req: "Ship Size", reqLvl: 1, type: "Tran"},
-            "Base": {cost: 12, req: "Ship Size", reqLvl: 2, type: "Base"},
-            "Starbase": {cost: 24, req: "Ship Size", reqLvl: 1, type: "Starbase"},
-            "Defense Sat": {cost: 6, req: "Ship Size", reqLvl: 1, type: "DefSat"},
-            "Colony Ship": {cost: 8, req: "Ship Size", reqLvl: 1, type: "CO"},
-            "Facility": {cost: 5, req: "Ship Size", reqLvl: 1, type: "FAC"},
-            "Decoy": {cost: 1, req: "Ship Size", reqLvl: 1, type: "Decoy"},
-            "MS Pipeline": {cost: 3, req: "Ship Size", reqLvl: 1, type: "MS"},
-            "Mining Ship": {cost: 5, req: "Ship Size", reqLvl: 1, type: "Miner"},
-            "Ship Yard": {cost: 6, req: "Ship Size", reqLvl: 1, type: "SY"},
-            "Infantry": {cost: 2, req: "Ground", reqLvl: 1, type: "Inf"},
-            "Space Marines": {cost: 3, req: "Ground", reqLvl: 2, type: "Mar"},
-            "Heavy Inf.": {cost: 3, req: "Ground", reqLvl: 2, type: "HI"},
-            "Grav. Armor": {cost: 4, req: "Ground", reqLvl: 3, type: "Grav"},
-            "Cyb. Armor": {cost: 5, req: "Ground", reqLvl: 3, type: "Cyb"},
-            "Boarding Ship": {cost: 12, req: "Boarding", reqLvl: 1, type: "BD"},
-            "Raider": {cost: 12, req: "Cloaking", reqLvl: 1, type: "R"},
-            "Carrier": {cost: 12, req: "Fighters", reqLvl: 1, type: "CV"},
-            "Battle Carrier": {cost: 20, req: "Advanced Construction", reqLvl: 2, type: "BV"},
-            "Fighter 1": {cost: 5, req: "Fighters", reqLvl: 1, type: "F1"},
-            "Fighter 2": {cost: 5, req: "Fighters", reqLvl: 2, type: "F2"},
-            "Fighter 3": {cost: 5, req: "Fighters", reqLvl: 3, type: "F3"},
-            "Fighter 4": {cost: 5, req: "Fighters", reqLvl: 4, type: "F4"},
-            "Mines": {cost: 5, req: "Mines", reqLvl: 1, type: "Mines"},
-            "Mine Sweeper": {cost: 5, req: "Mine Sweeper", reqLvl: 1, type: "SW"}
+            "Scout": {cost: 6, reqs: [{req: "Ship Size", reqLvl: 1}], type: "SC"},
+            "Advanced Scout": {cost: 6, reqs: [{req: "Ship Size", reqLvl: 1},
+                      {req: "Advanced Construction", reqLvl: 2 }], type: "SCX"},
+            "Destroyer": {cost: 9, reqs: [{req: "Ship Size", reqLvl: 2}], type: "DD"},
+            "Advanced Destroyer": {cost: 9, reqs: [{req: "Ship Size", reqLvl: 2},{req: "Advanced Construction", reqLvl: 1}], type: "DDX"},
+            "Cruiser": {cost: 12, reqs: [{req: "Ship Size", reqLvl: 3}], type: "CA"},
+            "Battlecruiser": {cost: 15, reqs: [{req: "Ship Size", reqLvl: 4}], type: "BC"},
+            "Battleship": {cost: 20, reqs: [{req: "Ship Size", reqLvl: 5}], type: "BB"},
+            "Dreadnaught": {cost: 24, reqs: [{req: "Ship Size", reqLvl: 6}], type: "BB"},
+            "Titan": {cost: 32, reqs: [{req: "Ship Size", reqLvl: 7}], type: "TN"},
+            "Transport": {cost: 6, reqs: [{req: "Ship Size", reqLvl: 1}], type: "Tran"},
+            "Base": {cost: 12, reqs: [{req: "Ship Size", reqLvl: 2}], type: "Base"},
+            "Starbase": {cost: 12, reqs: [{req: "Advanced Construction", reqLvl: 2 }], 
+                        type: "Starbase"},
+            "Defense Sat": {cost: 6, reqs: [{req: "Ship Size", reqLvl: 1}], type: "DefSat"},
+            "Colony Ship": {cost: 8, reqs: [{req: "Ship Size", reqLvl: 1}], type: "CO"},
+            "Facility": {cost: 5, reqs: [{req: "Ship Size", reqLvl: 1}], type: "FAC"},
+            "Decoy": {cost: 1, reqs: [{req: "Ship Size", reqLvl: 1}], type: "Decoy"},
+            "MS Pipeline": {cost: 3, reqs: [{req: "Ship Size", reqLvl: 1}], type: "MS"},
+            "Mining Ship": {cost: 5, reqs: [{req: "Ship Size", reqLvl: 1}], type: "Miner"},
+            "Advanced Mining Ship": {cost: 5, reqs: [{req: "Advanced Construction", reqLvl: 2 }], 
+                        type: "MinerX"},
+            "Ship Yard": {cost: 6, reqs: [{req: "Ship Size", reqLvl: 1}], type: "SY"},
+            "Infantry": {cost: 2, reqs: [{req: "Ground", reqLvl: 1}], type: "Inf"},
+            "Space Marines": {cost: 3, reqs: [{req: "Ground", reqLvl: 2}], type: "Mar"},
+            "Heavy Inf.": {cost: 3, reqs: [{req: "Ground", reqLvl: 2}], type: "HI"},
+            "Grav. Armor": {cost: 4, reqs: [{req: "Ground", reqLvl: 3}], type: "Grav"},
+            "Cyb. Armor": {cost: 5, reqs: [{req: "Ground", reqLvl: 3},
+                     {req: "Advanced Construction", reqLvl: 2 }], type: "Cyb"},
+            "Boarding Ship": {cost: 12, reqs: [{req: "Boarding", reqLvl: 1}], type: "BD"},
+            "Raider": {cost: 12, reqs: [{req: "Cloaking", reqLvl: 1}], type: "R"},
+            "Advanced Raider": {cost: 12, reqs: [{req: "Cloaking", reqLvl: 1},
+                    {req: "Advanced Construction", reqLvl: 2 }], type: "RX"},
+            "Carrier": {cost: 12, reqs: [{req: "Fighters", reqLvl: 1}, {req: "Ship Size", reqLvl: 5}], type: "CV"}, 
+            "Battle Carrier": {cost: 20, reqs: [{req: "Advanced Construction", reqLvl: 2}, {req: "Ship Size", reqLvl: 5}], type: "BV"},
+            "Fighter 1": {cost: 5, reqs: [{req: "Fighters", reqLvl: 1}], type: "F1"},
+            "Fighter 2": {cost: 5, reqs: [{req: "Fighters", reqLvl: 2}], type: "F2"},
+            "Fighter 3": {cost: 5, reqs: [{req: "Fighters", reqLvl: 3}], type: "F3"},
+            "Fighter 4": {cost: 5, reqs: [{req: "Fighters", reqLvl: 4}], type: "F4"},
+            "Mines": {cost: 5, reqs: [{req: "Mines", reqLvl: 1}], type: "Mines"},
+            "Mine Sweeper": {cost: 5, reqs: [{req: "Mine Sweeper", reqLvl: 1}], type: "SW"}
         }
     };
 
@@ -532,7 +545,7 @@
         1: [],
         2: []
     };
-    let turnResearch = {
+    let turnResearch = { 
         1: null,
         2: null
     };
@@ -606,7 +619,7 @@
                     cell.appendChild(input);
                 }
                 row.appendChild(cell);
-            }
+            } 
         });
         firstGrid = false;
     }
@@ -713,7 +726,7 @@
         }
         return currentLvl;
     }
-
+    /*
     function renderSidebarTech() {
         const container = document.getElementById('sidebar-techs');
         container.innerHTML = '';
@@ -730,6 +743,38 @@
             container.appendChild(item);
         }
     }
+    */
+
+function renderSidebarTech() {
+    const container = document.getElementById('sidebar-techs');
+    container.innerHTML = '';
+    
+    // Título dinámico de la barra lateral indicando el turno actual
+    const titleEl = document.getElementById('sidebar-title');
+    if (titleEl) {
+        titleEl.innerText = `Empire Tech Status (Turn ${currentSelectedTurn})`;
+    }
+
+    for (let [tech, val] of Object.entries(startingTechs)) {
+        // Obtener el nivel de tecnología al inicio del turno seleccionado
+        const currentLvl = getTechLevelAtTurnStart(tech, currentSelectedTurn);
+        
+        const item = document.createElement('div');
+        item.style.marginBottom = '8px';
+        item.style.fontSize = '12px';
+        
+        // Los botones de ajuste manual solo se habilitan en el Turno 1
+        const isDisableAdjust = currentSelectedTurn > 1 ? 'disabled style="opacity:0.3; cursor:not-allowed;"' : '';
+
+        item.innerHTML = `
+            <strong>${tech}:</strong>
+            <button class='btn' style='padding:1px 5px; font-size:10px;' ${isDisableAdjust} onclick='updateStartingTech("${tech}", -1)'>-</button>
+            <span style='color:#00adb5; font-weight:bold; margin: 0 4px;'>${currentLvl}</span>
+            <button class='btn' style='padding:1px 5px; font-size:10px;' ${isDisableAdjust} onclick='updateStartingTech("${tech}", 1)'>+</button>
+        `;
+        container.appendChild(item);
+    }
+}
 
     function updateStartingTech(tech, delta) {
         startingTechs[tech] = Math.max(0, startingTechs[tech] + delta);
@@ -749,7 +794,7 @@
 
     function setCalcVal(rowId, turn, val) {
         const els = document.querySelectorAll(`.calc-val[data-row='${rowId}'][data-turn='${turn}']`);
-        els.forEach(el => el.innerText = val);
+        els.forEach(el => el.innerText = val); 
     }
 
     function scrollTechs(dir) {
@@ -763,6 +808,7 @@
         const container = document.getElementById('tech-carousel-list');
         container.innerHTML = '';
 
+        // This ensures that only the next 3 techs are shown
         const visibleTechs = techList.slice(currentTechIndex, currentTechIndex + 3);
 
         visibleTechs.forEach(techName => {
@@ -773,6 +819,12 @@
 
             const card = document.createElement('div');
             card.className = 'carousel-card';
+            let satisfiesPrereqs = true;
+
+            // 1. Check if the tech is being researched
+            const activeRes = turnResearch[currentSelectedTurn];
+            const isResearchingThisTurn = (activeRes && activeRes.techName === techName && activeRes.level === nextLvl);
+            const isFinalized = finalizedTurns[currentSelectedTurn];
 
             if (nextLvl > maxLvl) {
                 card.className += ' disabled-card';
@@ -780,10 +832,12 @@
                     <strong style='color:#666;'>${techName}</strong><br>
                     <span style='font-size:11px; color:#e74c3c;'>MAX LEVEL REACHED</span>
                 `;
+                satisfiesPrereqs = false;
             } else {
                 const cost = techCosts[techName]?.[nextLvl] || nextLvl * 10;
                 const prereqsObj = techPrereqs[techName]?.[nextLvl] || {};
-                let satisfiesPrereqs = true;
+                // Assume all prereqs are met and then check them individually
+                satisfiesPrereqs = true;
                 let lockReason = '';
 
                 for (let [pTech, pLvl] of Object.entries(prereqsObj)) {
@@ -794,8 +848,28 @@
                     }
                 }
 
+                // 2. Here change colors depending on the research status
+                // If being researched, remove the button and change it with a
+                // "Cancel research" button
                 if (satisfiesPrereqs) {
                     const isFinalized = finalizedTurns[currentSelectedTurn];
+                    if (isResearchingThisTurn && !isFinalized) {  
+                      titleColor = '#e74c3c';
+                      cardStyle = 'style="border: 1px solid ${titleColor}; box-shadow: 0 0 8px rgba(231, 76, 60, 0.6);"';
+                      card.className += ' disabled-card';
+                      buttonHtml = `
+                          <button class='btn btn-danger' style='margin-top:6px; padding:3px 10px; font-size:10px;'
+                              onclick='removeResearch(${currentSelectedTurn})'>
+                              Cancel Research
+                          </button>
+                      `;
+                      card.innerHTML = `
+                          <strong style='color:${titleColor};'>${techName} Lvl ${nextLvl}</strong><br>
+                          <span style='font-size:11px;'>Cost: ${cost} RP</span><br>
+                          ${buttonHtml}
+                      `;
+                    } // Tech is being researched and not finalized
+                    else {
                     card.innerHTML = `
                         <strong style='color:#2ec4b6;'>${techName} Lvl ${nextLvl}</strong><br>
                         <span style='font-size:11px;'>Cost: ${cost} RP</span><br>
@@ -805,6 +879,7 @@
                             Research (Turn ${currentSelectedTurn})
                         </button>
                     `;
+                    } // Tech is not being researched
                 } else {
                     card.className += ' disabled-card';
                     card.innerHTML = `
@@ -814,10 +889,15 @@
                     `;
                 }
             }
-            container.appendChild(card);
+            /* Only add the card if all prerequisites are met */
+            // if (satisfiesPrereqs) {
+               container.appendChild(card);
+            // }
         });
     }
 
+    
+    // Renderizado actualizado con soporte de REQUISITOS MÚLTIPLES
     function renderCarousel() {
         const container = document.getElementById('carousel-items-list');
         container.innerHTML = '';
@@ -825,18 +905,34 @@
         let cardLimitDisplayed = 3;
 
         for (let [shipName, config] of Object.entries(gameRules.ships)) {
-            const currentTechLvl = getTechLevelAtTurnEnd(config.req, currentSelectedTurn);
-            const meetsRequirement = currentTechLvl >= config.reqLvl;
+            let meetsAllRequirements = true;
+            let requirementsTextList = [];
+
+            // Evaluar los múltiples requisitos de 'reqs'
+            if (config.reqs && config.reqs.length > 0) {
+                config.reqs.forEach(r => {
+                    const currentTechLvl = getTechLevelAtTurnEnd(r.req, currentSelectedTurn);
+                    const met = currentTechLvl >= r.reqLvl;
+                    if (!met) { meetsAllRequirements = false; }
+                    requirementsTextList.push(`${r.req} >= ${r.reqLvl}`);
+                });
+            } else if (config.req) {
+                // Retrocompatibilidad con el campo singular
+                const currentTechLvl = getTechLevelAtTurnEnd(config.req, currentSelectedTurn);
+                meetsAllRequirements = currentTechLvl >= config.reqLvl;
+                requirementsTextList.push(`${config.req} >= ${config.reqLvl}`);
+            }
+
             let maxShipDisplayed = currentShipIndex + cardLimitDisplayed;
 
-            if (meetsRequirement) {
+            if (meetsAllRequirements) {
                 const isFinalized = finalizedTurns[currentSelectedTurn];
                 const card = document.createElement('div');
                 card.className = 'carousel-card';
                 card.innerHTML = `
                     <strong style='color:#00adb5;'>${shipName}</strong><br>
                     <span style='font-size:11px;'>Cost: ${config.cost} CP</span><br>
-                    <span style='font-size:11px;'>Req: ${config.req} >= ${config.reqLvl}</span><br>
+                    <span style='font-size:10px; color:#ffb703;'>Reqs: ${requirementsTextList.join(', ')}</span><br>
                     <div style='margin-top:6px;'>
                         <input type='number' id='qty-${shipName}' min='1' value='1' style='width:40px; font-size:11px; padding:1px;'>
                         <span style='font-size:11px; margin-left: 5px; color: #888;'>Turn ${currentSelectedTurn}</span>
@@ -872,7 +968,7 @@
             return;
         }
 
-        turnResearch[turn] = {
+        turnResearch[turn] = { 
             techName: techName,
             level: level,
             cost: cost
@@ -951,7 +1047,6 @@
         const container = document.getElementById('turn-production-lists');
         container.innerHTML = '';
 
-//        for (let t = 1; t <= activeTurns; t++) {
         for (let t = activeTurns; t >= 1; t--) {
             const listDiv = document.createElement('div');
             listDiv.style.marginBottom = '12px';
@@ -966,7 +1061,7 @@
 
             if (items.length === 0) {
                 prodRowsHtml = `<tr><td colspan='${isFinalized ? 3 : 4}' style='color:#666; font-style:italic;'>No custom ship production lines active.</td></tr>`;
-            } else {
+            } else { 
                 items.forEach(item => {
                     sumCostCP += item.totalCost;
                     let actionBtnCell = '';
@@ -1005,7 +1100,7 @@
                         ` : ''}
                     </div>
                 `;
-            } else {
+            } else { 
                 researchHtml = `<div style='color:#666; font-style:italic; margin-top:6px; font-size:12px;'>No active research planned this turn.</div>`;
             }
 
@@ -1128,6 +1223,7 @@
         reader.readAsText(file);
     }
 
+    // Validación actualizada de REQUISITOS MÚLTIPLES
     function calculateAndValidate() {
         const alertBox = document.getElementById('validation-alert');
         alertBox.style.display = 'none';
@@ -1294,24 +1390,30 @@
                     carryoverInput.parentElement.classList.add('active-column-highlight');
                 }
             }
-            // Valida el manifiesto
+            
+            // Valida el manifiesto con REQUISITOS MÚLTIPLES
             const manifestItems = turnProductions[t] || [];
             manifestItems.forEach(item => {
                 const config = gameRules.ships[item.name];
                 if (config) {
-                    // Comprobar el nivel tecnológico al final del turno actual
-                    const currentTechLvl = getTechLevelAtTurnEnd(config.req, t);
-                    if (currentTechLvl < config.reqLvl) {
-                        errors.push(`Turno ${t}: La nave "${item.name}" en el Manifiesto requiere la tecnología "${config.req}" a nivel ${config.reqLvl}. Nivel actual al final del turno: ${currentTechLvl}. ¡Por favor, cancela la compra o investiga la tecnología!`);
+                    if (config.reqs && config.reqs.length > 0) {
+                        config.reqs.forEach(r => {
+                            const currentTechLvl = getTechLevelAtTurnEnd(r.req, t);
+                            if (currentTechLvl < r.reqLvl) {
+                                errors.push(`Turno ${t}: La nave "${item.name}" en el Manifiesto requiere la tecnología "${r.req}" a nivel ${r.reqLvl}. Nivel actual al final del turno: ${currentTechLvl}. ¡Por favor, cancela la compra o investiga la tecnología!`);
+                            }
+                        });
+                    } else if (config.req) {
+                        const currentTechLvl = getTechLevelAtTurnEnd(config.req, t);
+                        if (currentTechLvl < config.reqLvl) {
+                            errors.push(`Turno ${t}: La nave "${item.name}" en el Manifiesto requiere la tecnología "${config.req}" a nivel ${config.reqLvl}. Nivel actual al final del turno: ${currentTechLvl}.`);
+                        }
                     }
                 }
             });
-
-            if (finalRemainingCp < 0) {
-                errors.push(`Turn ${t}: Total spent CP exceeds Net Available CP budget by ${Math.abs(finalRemainingCp)} CP.`);
-            }            
         }
 
+        renderSidebarTech();
         renderTechCarousel();
         renderCarousel();
         renderProductionLists();
