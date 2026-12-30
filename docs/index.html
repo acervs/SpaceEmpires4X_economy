@@ -368,14 +368,14 @@
                     <tr><td>Extra expenses (+ or -)</td><td class='cell-container' data-row='lp_extra_offset'></td></tr>
                     <tr style='background-color:#2a2015;'><td><strong>Net LP Balance</strong></td><td class='calc-val' data-row='net_lp'>0</td></tr>
 
-                    <tr class='header-row'><td colspan='100%'>RESEARCH (RP)</td></tr>
+                    <tr class='header-row'><td>RESEARCH (RP)</td></tr>
                     <tr><td>RP Carryover</td><td class='cell-container' data-row='rp_carryover'></td></tr>
                     <tr><td>RP Income (Research Points)</td><td class='cell-container' data-row='rp_income'></td></tr>
                     <tr><td>Extra expenses (+ or -)</td><td class='cell-container' data-row='rp_extra_offset'></td></tr>
                     <tr style='background-color:#1c2d1c;'><td><strong>Total RP Tech Spent (Dynamic)</strong></td><td class='calc-val' data-row='rp_tech_spend'>0</td></tr>
                     <tr style='background-color:#142c2c;'><td><strong>Remaining RP</strong></td><td class='calc-val' data-row='remaining_rp'>0</td></tr>
 
-                    <tr class='header-row'><td colspan='100%'>CONSTRUCTION (CP)</td></tr>
+                    <tr class='header-row'><td>CONSTRUCTION (CP)</td></tr>
                     <tr><td>CP Carryover</td><td class='cell-container' data-row='cp_carryover'></td></tr>
                     <tr><td>Colony CP Income (Base)</td><td class='cell-container' data-row='cp_colony_base'></td></tr>
                     <tr><td>Minerals</td><td class='cell-container' data-row='cp_mineral_ext'></td></tr>
@@ -580,8 +580,6 @@
 
                     if (rowId.endsWith('_extra_offset')) {
                         input.min = '-999';
-			input.type= 'text'
-			input.setAttribute("inputmode", "numeric");
                     } else {
                         input.min = '0';
                     }
