@@ -157,7 +157,7 @@
         .btn-info:hover {
             background-color: #8e44ad;
         }
-        .alert-box { 
+        .alert-box {
             margin-top: 15px;
             padding: 10px;
             border-radius: 4px;
@@ -227,7 +227,7 @@
             padding: 5px;
             text-align: left;
         }
-        .carousel-btn { 
+        .carousel-btn {
             background: #00adb5;
             border: none;
             color: #fff;
@@ -235,7 +235,7 @@
             font-size: 18px;
             padding: 5px 12px;
             cursor: pointer;
-            border-radius: 4px; 
+            border-radius: 4px;
             user-select: none;
         }
         .carousel-btn:hover {
@@ -475,7 +475,7 @@
             techPrereqs[tech][lvl] = {};
             if (lvl > startingTechs[tech] + 1) {
                 techPrereqs[tech][lvl][tech] = lvl - 1;
-            } 
+            }
         }
     });
 
@@ -675,12 +675,12 @@
         calculateAndValidate();
         const alertBox = document.getElementById('validation-alert');
         if (alertBox.className.includes('error-alert')) {
-            alert("Cannot save turn with budget or rule validation violations! Please fix errors first.");
+            alert("Invalid budget or rule validation violations! Check the turn manifest and fix errors.");
             return;
         }
 
         finalizedTurns[currentSelectedTurn] = true;
-        alert(`Turn ${currentSelectedTurn} has been successfully saved and finalized for traceability!`);
+        alert(`Turn ${currentSelectedTurn} has been successfully saved and finalized!`);
 
         if (currentSelectedTurn === activeTurns) {
             addNewTurn();
@@ -812,7 +812,7 @@
                         <span style='font-size:11px; color:#555;'>Cost: ${cost} RP</span><br>
                         <span style='font-size:10px; color:#e74c3c;'>${lockReason || 'Prereq locked'}</span>
                     `;
-                } 
+                }
             }
             container.appendChild(card);
         });
@@ -855,7 +855,7 @@
         }
     }
 
-    function tryResearchTech(techName, level, cost) { 
+    function tryResearchTech(techName, level, cost) {
         const turn = currentSelectedTurn;
         if (finalizedTurns[turn]) {
             alert("Cannot add research to a saved/finalized turn!");
@@ -881,7 +881,7 @@
         calculateAndValidate();
     }
 
-    function removeResearch(turn) { 
+    function removeResearch(turn) {
         if (finalizedTurns[turn]) {
             alert("Cannot modify a saved/finalized turn!");
             return;
@@ -891,7 +891,7 @@
     }
 
     const shipList = Object.keys(gameRules.ships);
-    function scrollShips(dir) { 
+    function scrollShips(dir) {
         currentShipIndex += dir;
         if (currentShipIndex < 0) currentShipIndex = 0;
         if (currentShipIndex > shipList.length - 3) currentShipIndex = shipList.length - 3;
@@ -951,7 +951,8 @@
         const container = document.getElementById('turn-production-lists');
         container.innerHTML = '';
 
-        for (let t = 1; t <= activeTurns; t++) {
+//        for (let t = 1; t <= activeTurns; t++) {
+        for (let t = activeTurns; t >= 1; t--) {
             const listDiv = document.createElement('div');
             listDiv.style.marginBottom = '12px';
             listDiv.style.borderBottom = '1px dashed #3a3a4c';
@@ -1004,7 +1005,7 @@
                         ` : ''}
                     </div>
                 `;
-            } else { 
+            } else {
                 researchHtml = `<div style='color:#666; font-style:italic; margin-top:6px; font-size:12px;'>No active research planned this turn.</div>`;
             }
 
@@ -1025,7 +1026,7 @@
                 </table>
                 ${researchHtml}
             `;
-            container.appendChild(listDiv); 
+            container.appendChild(listDiv);
         }
     }
 
@@ -1127,7 +1128,7 @@
         reader.readAsText(file);
     }
 
-    function calculateAndValidate() { 
+    function calculateAndValidate() {
         const alertBox = document.getElementById('validation-alert');
         alertBox.style.display = 'none';
         let errors = [];
@@ -1251,7 +1252,7 @@
             const cpScrap = getVal('cp_scrap', t);
             const cpExtra = getVal('cp_extra_offset', t);
 
-            const netAvailableCp = (cpCarryover + cpColonyBase + cpMineralExt + cpScrap) - (lpPenalty + cpExtra); 
+            const netAvailableCp = (cpCarryover + cpColonyBase + cpMineralExt + cpScrap) - (lpPenalty + cpExtra);
             setCalcVal('net_available_cp', t, netAvailableCp);
 
             const cpUpgrades = getVal('cp_upgrades', t);
@@ -1293,6 +1294,22 @@
                     carryoverInput.parentElement.classList.add('active-column-highlight');
                 }
             }
+            // Valida el manifiesto
+            const manifestItems = turnProductions[t] || [];
+            manifestItems.forEach(item => {
+                const config = gameRules.ships[item.name];
+                if (config) {
+                    // Comprobar el nivel tecnológico al final del turno actual
+                    const currentTechLvl = getTechLevelAtTurnEnd(config.req, t);
+                    if (currentTechLvl < config.reqLvl) {
+                        errors.push(`Turno ${t}: La nave "${item.name}" en el Manifiesto requiere la tecnología "${config.req}" a nivel ${config.reqLvl}. Nivel actual al final del turno: ${currentTechLvl}. ¡Por favor, cancela la compra o investiga la tecnología!`);
+                    }
+                }
+            });
+
+            if (finalRemainingCp < 0) {
+                errors.push(`Turn ${t}: Total spent CP exceeds Net Available CP budget by ${Math.abs(finalRemainingCp)} CP.`);
+            }            
         }
 
         renderTechCarousel();
