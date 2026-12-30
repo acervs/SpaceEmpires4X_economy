@@ -580,6 +580,8 @@
 
                     if (rowId.endsWith('_extra_offset')) {
                         input.min = '-999';
+			input.type= 'text'
+			input.setAttribute("inputmode", "numeric");
                     } else {
                         input.min = '0';
                     }
