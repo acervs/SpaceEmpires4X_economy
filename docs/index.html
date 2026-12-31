@@ -363,21 +363,19 @@
                 height: 125px !important;
 
                 /* Control de desbordamiento de texto interno */
-                overflow: scroll;
+                overflow: hidden;
                 display: flex;
                 flex-direction: column;
                 justify-content: space-between;
                 padding: 6px !important;
 
-                font-size: 0.75rem;
+                font-size: 0.7rem;
             }
 
             /* Asegura que el texto largo no estire la tarjeta */
             .carousel-card strong {
-                white-space: nowrap;
-                overflow: scroll;
-                display: block;
-                width: 100%;
+                color: #00adb5;
+                font-size: 0.8rem;
             }
 
             input[type='number'] {
@@ -1030,19 +1028,12 @@
                 const cost = shipData.cost;
 
                 card.innerHTML = `
-                    <span style='font-size:10px; color:#ffb703;'
+                    <strong
                       onclick='handleMobileTooltip(event, "${shipName}")'
                       onmouseenter='showTooltip(event, "${shipName}")'
                       onmousemove='moveTooltip(event)'
                       onmouseleave='hideTooltip()'>
-                      ${type}</span>
-                    <strong style='color:#00adb5; cursor:help;'
-                      onclick='handleMobileTooltip(event, "${shipName}")'
-                      onmouseenter='showTooltip(event, "${shipName}")'
-                      onmousemove='moveTooltip(event)'
-                      onmouseleave='hideTooltip()'>
-                      ${type}
-                    </strong>
+                      ${type}</strong>
                     <span style='font-size:11px;'>Cost: ${cost} CP</span><br>
                     <span style='font-size:10px; color:#ffb703;'>Reqs: ${requirementsTextList.join(', ')}</span><br>
                     <div style='margin-top:6px;'>
