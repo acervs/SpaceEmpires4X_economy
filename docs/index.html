@@ -1071,6 +1071,7 @@ function renderSidebarTech() {
                 
                 card.innerHTML = `
                     <strong style='color:#00adb5; cursor:help;'
+                      onclick='handleMobileTooltip(event, "${shipName}")'                    
                       onmouseenter='showTooltip(event, "${shipName}")'
                       onmousemove='moveTooltip(event)'
                       onmouseleave='hideTooltip()'>
@@ -1235,6 +1236,28 @@ function renderSidebarTech() {
         const tooltip = document.getElementById('ship-detail-tooltip');
         tooltip.style.display = 'none';
     }
+
+    function handleMobileTooltip(event, shipName) {
+        // Detener la propagación para que el click en el documento no lo cierre al mismo tiempo
+        event.stopPropagation(); 
+        
+        // Mostrar el tooltip con la función existente
+        showTooltip(event, shipName);
+        
+        // En móviles, posicionarlo un poco más arriba del dedo para que no quede tapado
+        const tooltip = document.getElementById('ship-detail-tooltip');
+        tooltip.style.left = (event.pageX - 100) + 'px'; // Centrar un poco más en pantallas chicas
+        tooltip.style.top = (event.pageY - 120) + 'px'; // Mostrar por encima del dedo
+    }
+
+    // Cerrar el tooltip automáticamente al tocar cualquier otra parte de la pantalla
+    document.addEventListener('click', function(event) {
+        const tooltip = document.getElementById('ship-detail-tooltip');
+        // Si el clic no fue dentro del propio tooltip, ocultarlo
+        if (tooltip && !tooltip.contains(event.target)) {
+            hideTooltip();
+        }
+    });
 
     function tryResearchTech(techName, level, cost) {
         const turn = currentSelectedTurn;
