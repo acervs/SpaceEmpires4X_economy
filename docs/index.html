@@ -1032,7 +1032,7 @@
                 const type = shipData.type || 'N/A';
                 const cost = shipData.cost;
 
-                card.innerHTML = `
+                card.innerHTML = `<br>
                     <strong style='color:#00adb5; cursor:help;'
                       onclick='handleMobileTooltip(event, "${shipName}")'
                       onmouseenter='showTooltip(event, "${shipName}")'
@@ -1043,6 +1043,7 @@
                     <span style='font-size:11px;'>Cost: ${cost} CP</span><br>
                     <span style='font-size:10px; color:#ffb703;'>Reqs: ${requirementsTextList.join(', ')}</span><br>
                     <div style='margin-top:6px;'>
+                        <span style='font-size:10px; color:#ffb703;'>Build:</span>
                         <input type='number' id='qty-${shipName}' min='1' value='1' style='width:40px; font-size:11px; padding:1px;'>
                     </div>
                     <span style='font-size:11px; margin-left: 5px; color: #888;'>in Turn ${currentSelectedTurn}</span>
