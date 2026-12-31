@@ -27,7 +27,7 @@
             margin-bottom: 10px;
         }
         .split-layout {
-            display: flex; 
+            display: flex;
             gap: 20px;
             flex-wrap: nowrap;
             position: relative;
@@ -76,7 +76,7 @@
             background-color: #22222d;
         }
         table.prod-table th:first-child,
-        table.prod-table td:first-child { 
+        table.prod-table td:first-child {
             position: sticky;
             left: 0;
             z-index: 10;
@@ -130,7 +130,7 @@
         .btn-danger {
             background-color: #e74c3c;
         }
-        .btn-danger:hover { 
+        .btn-danger:hover {
             background-color: #c0392b;
         }
         .btn-secondary {
@@ -189,7 +189,7 @@
             align-items: center;
             gap: 10px;
         }
-        .carousel-items { 
+        .carousel-items {
             display: flex;
             gap: 10px;
             overflow-x: hidden;
@@ -308,7 +308,7 @@
             color: #b0b0b8;
             border: 1px solid #2d2d3a;
             line-height: 1.2;
-            pointer-events: auto; 
+            pointer-events: auto;
         }
 
         @media (max-width: 768px) {
@@ -357,11 +357,11 @@
                 max-width: calc(50% - 5px) !important;
                 width: calc(50% - 5px) !important;
                 box-sizing: border-box;
-                
+
                 /* Asegura una altura mínima y máxima uniforme */
                 min-height: 125px !important;
                 height: 125px !important;
-                
+
                 /* Control de desbordamiento de texto interno */
                 overflow: hidden;
                 display: flex;
@@ -584,7 +584,7 @@
             techPrereqs[tech][lvl] = {};
             if (lvl > startingTechs[tech] + 1) {
                 techPrereqs[tech][lvl][tech] = lvl - 1;
-            } 
+            }
         }
     });
 
@@ -739,7 +739,7 @@
                     input.oninput = calculateAndValidate;
                     cell.appendChild(input);
                 }
-                row.appendChild(cell); 
+                row.appendChild(cell);
             }
         });
         firstGrid = false;
@@ -762,7 +762,7 @@
             if (t === currentSelectedTurn) {
                 opt.selected = true;
             }
-            selector.appendChild(opt); 
+            selector.appendChild(opt);
         }
     }
 
@@ -960,7 +960,7 @@
                           <span style='font-size:11px;'>Cost: ${cost} RP</span><br>
                           ${buttonHtml}
                       `;
-                    } 
+                    }
                     else {
                     card.innerHTML = `
                         <strong style='color:#2ec4b6;'>${techName} Lvl ${nextLvl}</strong><br>
@@ -1025,15 +1025,14 @@
                       onmouseenter='showTooltip(event, "${shipName}")'
                       onmousemove='moveTooltip(event)'
                       onmouseleave='hideTooltip()'>
-                      ${shipName}
+                      ${type}
                     </strong>
-                    <strong style='color:#00adb5;'>(${type})</strong><br>
                     <span style='font-size:11px;'>Cost: ${cost} CP</span><br>
                     <span style='font-size:10px; color:#ffb703;'>Reqs: ${requirementsTextList.join(', ')}</span><br>
                     <div style='margin-top:6px;'>
-                        <input type='number' id='qty-${shipName}' min='1' value='1' style='width:40px; font-size:11px; padding:1px;'>
-                        <span style='font-size:11px; margin-left: 5px; color: #888;'>Turn ${currentSelectedTurn}</span>
+                        Build <input type='number' id='qty-${shipName}' min='1' value='1' style='width:40px; font-size:11px; padding:1px;'>
                     </div>
+                    <span style='font-size:11px; margin-left: 5px; color: #888;'>in Turn ${currentSelectedTurn}</span>
                     <button class='btn' style='margin-top:6px; padding:2px 8px; font-size:10px;'
                         ${isFinalized ? 'disabled' : ''}
                         onclick='tryAddShip("${shipName}")'>Add to List</button>
@@ -1115,8 +1114,8 @@
 
         const tooltip = document.getElementById('ship-detail-tooltip');
         // En móvil con FIXED usamos clientX/clientY para evitar desfasajes por scroll
-        tooltip.style.left = (event.clientX - 100) + 'px'; 
-        tooltip.style.top = (event.clientY - 130) + 'px'; 
+        tooltip.style.left = (event.clientX - 100) + 'px';
+        tooltip.style.top = (event.clientY - 130) + 'px';
     }
 
     document.addEventListener('click', function(event) {
@@ -1126,7 +1125,7 @@
         }
     });
 
-    function tryResearchTech(techName, level, cost) { 
+    function tryResearchTech(techName, level, cost) {
         const turn = currentSelectedTurn;
         if (finalizedTurns[turn]) {
             alert("Cannot add research to a saved/finalized turn!");
@@ -1143,7 +1142,7 @@
             return;
         }
 
-        turnResearch[turn] = { 
+        turnResearch[turn] = {
             techName: techName,
             level: level,
             cost: cost
@@ -1199,7 +1198,7 @@
         }
 
         turnProductions[turn].push({
-            id: prodIdCounter++, 
+            id: prodIdCounter++,
             name: shipName,
             qty: qty,
             costEach: costEach,
