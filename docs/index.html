@@ -359,7 +359,7 @@
                 box-sizing: border-box;
 
                 /* Asegura una altura mínima y máxima uniforme */
-                min-height: 125px !important;
+                min-height: 100px !important;
                 height: 125px !important;
 
                 /* Control de desbordamiento de texto interno */
@@ -368,21 +368,18 @@
                 flex-direction: column;
                 justify-content: space-between;
                 padding: 6px !important;
+
+                font-size: 0.75rem;
             }
 
             /* Asegura que el texto largo no estire la tarjeta */
             .carousel-card strong {
-                font-size: 11px !important;
                 white-space: nowrap;
                 overflow: scroll;
-                text-overflow: ellipsis;
                 display: block;
                 width: 100%;
             }
-            .carousel-card span {
-                font-size: 9px !important;
-                line-height: 1.1;
-            }
+            
             input[type='number'] {
                 width: 60px;
                 font-size: 0.8rem;
@@ -1032,7 +1029,7 @@
                 const type = shipData.type || 'N/A';
                 const cost = shipData.cost;
 
-                card.innerHTML = `<span style='font-size:10px; color:#ffb703;'>test</span>
+                card.innerHTML = `<span style='font-size:10px; color:#ffb703;'> ${type}</span>
                     <strong style='color:#00adb5; cursor:help;'
                       onclick='handleMobileTooltip(event, "${shipName}")'
                       onmouseenter='showTooltip(event, "${shipName}")'
