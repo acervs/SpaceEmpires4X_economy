@@ -175,12 +175,14 @@
             border-left: 5px solid #27ae60;
         }
         .carousel-container {
+            position: sticky;
+            left: 0;
+            z-index: 10;
             background-color: #121216;
             padding: 12px;
             border-radius: 6px;
             border: 1px solid #3a3a4c;
             margin-bottom: 15px;
-            position: relative;
         }
         .carousel-wrapper-outer {
             display: flex;
@@ -248,6 +250,101 @@
             background-color: #2ecc71 !important;
             color: #fff !important;
         }
+
+        /* Contenedor del Tooltip Flotante de Naves - Rediseño Compacto */
+        .ship-tooltip {
+            display: none;
+            position: absolute;
+            z-index: 1000;
+            background-color: #14141a;
+            border: 1.5px solid #00adb5;
+            border-radius: 5px;
+            padding: 8px 10px;
+            width: 200px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.85);
+            pointer-events: none;
+            font-size: 11px;
+            color: #e2e2e8;
+            line-height: 1.3;
+        }
+        .ship-tooltip h4 {
+            color: #ffb703;
+            margin: 0 0 5px 0;
+            font-size: 12px;
+            border-bottom: 1px solid #2f2f3d;
+            padding-bottom: 3px;
+            font-weight: bold;
+        }
+        .ship-tooltip .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4px;
+            background: #1c1c24;
+            padding: 4px;
+            border-radius: 4px;
+            margin-bottom: 6px;
+            border: 1px solid #2d2d3a;
+        }
+        .ship-tooltip .stat-cell {
+            display: flex;
+            justify-content: space-between;
+            padding: 1px 4px;
+        }
+        .ship-tooltip .stat-lbl {
+            color: #888;
+            font-size: 10px;
+        }
+        .ship-tooltip .stat-val {
+            color: #00adb5;
+            font-weight: bold;
+        }
+        .ship-tooltip .notes-box {
+            max-height: 40px;
+            overflow-y: auto;
+            background-color: #1a1a22;
+            padding: 4px;
+            border-radius: 3px;
+            font-size: 10px;
+            color: #b0b0b8;
+            border: 1px solid #2d2d3a;
+            line-height: 1.2;
+            pointer-events: auto; /* Permite hacer scroll con el mouse */
+        }
+
+        /* Contenedor del Tooltip Flotante 
+        .ship-tooltip {
+            display: none;
+            position: absolute;
+            z-index: 1000;
+            background-color: #1c1c24;
+            border: 2px solid #00adb5;
+            border-radius: 6px;
+            padding: 10px;
+            width: 220px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.8);
+            pointer-events: none; /* Evita parpadeos al mover el mouse */
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        .ship-tooltip h4 {
+            color: #ffb703;
+            margin: 0 0 5px 0;
+            border-bottom: 1px solid #3a3a4c;
+            padding-bottom: 3px;
+        }
+        .ship-tooltip .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3px;
+        }
+        .ship-tooltip .stat-label {
+            color: #888;
+        }
+        .ship-tooltip .stat-value {
+            color: #00adb5;
+            font-weight: bold;
+        }
+        */
 
         @media (max-width: 768px) {
             html {
@@ -321,18 +418,12 @@
     <div style='display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; gap:10px;'>
         <h1>Space Empires 4X - Production & Tech Planner</h1>
         <div style='display:flex; align-items:center; gap:10px; flex-wrap:wrap;'>
-            <span>Turn:</span>
-            <select id='active-turn-selector' onchange='changeSelectedTurn()' style='font-size:13px; background:#121216; color:#fff; border:1px solid #4f4f66; padding: 4px; border-radius:4px;'>
-                <option value='1'>Turn 1</option>
-                <option value='2'>Turn 2</option>
-            </select>
-            <button class='btn btn-info' onclick='toggleSidebar()'>Toggle Sidebar</button>
             <button class='btn btn-secondary' onclick='resetCurrentTurn()'>Reset Current Turn</button>
             <button class='btn btn-success' onclick='saveAndAdvanceTurn()'>Save &amp; Next Turn</button>
-            <button class='btn' onclick='addNewTurn()'>+ Add Turn Column</button>
             <button class='btn btn-warning' onclick='exportTurnLog()'>Export to JSON</button>
             <button class='btn btn-warning' onclick='triggerImport()'>Import from JSON</button>
             <input type='file' id='import-file-input' accept='.json' style='display:none;' onchange='importTurnLog(event)'>
+            <button class='btn btn-info' onclick='toggleSidebar()'>Show Empire</button>
         </div>
     </div>
 
@@ -418,6 +509,21 @@
             <div id='validation-alert' class='alert-box' style='margin-top:15px;'></div>
         </div>
     </div>
+
+    <div style='display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; gap:10px;'>
+        <div style='display:flex; align-items:center; gap:10px; flex-wrap:wrap;'>
+            <span>Turn (special use only):</span>
+            <select id='active-turn-selector' onchange='changeSelectedTurn()' style='font-size:13px; background:#121216; color:#fff; border:1px solid #4f4f66; padding: 4px; border-radius:4px;'>
+                <option value='1'>Turn 1</option>
+                <option value='2'>Turn 2</option>
+            </select>
+            <button class='btn btn-success' onclick='saveAndAdvanceTurn()'>Save &amp; Next Turn</button>
+            <button class='btn' onclick='addNewTurn()'>+ Add Blank Turn</button>
+            <button class='btn btn-warning' onclick='exportTurnLog()'>Export to JSON</button>
+            <button class='btn btn-warning' onclick='triggerImport()'>Import from JSON</button>
+            <input type='file' id='import-file-input' accept='.json' style='display:none;' onchange='importTurnLog(event)'>
+        </div>
+    </div>
 </div>
 
 <script>
@@ -493,11 +599,25 @@
     // Configuración con soporte nativo de Requisitos Múltiples ('reqs')
     const gameRules = {
         ships: {
-            "Scout": {cost: 6, reqs: [{req: "Ship Size", reqLvl: 1}], type: "SC"},
+            "Scout": {cost: 6, reqs: [{req: "Ship Size", reqLvl: 1}], type: "SC",
+                    hull_size: 1, attack: 3, defense: 0, 
+                    maintenance: 1,
+                    notes: "Increased firepower vs fighters with Point Defense (A6-8 for PD 1–3).",
+            },
             "Advanced Scout": {cost: 6, reqs: [{req: "Ship Size", reqLvl: 1},
-                      {req: "Advanced Construction", reqLvl: 2 }], type: "SCX"},
-            "Destroyer": {cost: 9, reqs: [{req: "Ship Size", reqLvl: 2}], type: "DD"},
-            "Advanced Destroyer": {cost: 9, reqs: [{req: "Ship Size", reqLvl: 2},{req: "Advanced Construction", reqLvl: 1}], type: "DDX"},
+                      {req: "Advanced Construction", reqLvl: 3 }], type: "SCX",
+                      hull_size: 1, attack: 3, defense: 0, 
+                      maintenance: 1,
+                      notes: "As Scout. With Advanced Con. 3, SCX7 gets Move Tech +3.",
+            },
+            "Destroyer": {cost: 9, reqs: [{req: "Ship Size", reqLvl: 2}], type: "DD",
+                      hull_size: 2,attack: 4,defense: 1,maintenance: 1,
+                      notes: "Can detect cloaked ships (raiders) with Scanners.",
+            },
+            "Advanced Destroyer": {cost: 9, reqs: [{req: "Ship Size", reqLvl: 2},{req: "Advanced Construction", reqLvl: 1}], type: "DDX",
+                      hull_size: 2,attack: 4,defense: 1,maintenance: 1,
+                      notes: "DDX has Heavy Warheads and may equip Attack 2, Defense 2, and Fast 2.",
+            },
             "Cruiser": {cost: 12, reqs: [{req: "Ship Size", reqLvl: 3}], type: "CA"},
             "Battlecruiser": {cost: 15, reqs: [{req: "Ship Size", reqLvl: 4}], type: "BC"},
             "Battleship": {cost: 20, reqs: [{req: "Ship Size", reqLvl: 5}], type: "BB"},
@@ -525,7 +645,7 @@
             "Boarding Ship": {cost: 12, reqs: [{req: "Boarding", reqLvl: 1}], type: "BD"},
             "Raider": {cost: 12, reqs: [{req: "Cloaking", reqLvl: 1}], type: "R"},
             "Advanced Raider": {cost: 12, reqs: [{req: "Cloaking", reqLvl: 1},
-                    {req: "Advanced Construction", reqLvl: 2 }], type: "RX"},
+                    {req: "Advanced Construction", reqLvl: 3 }], type: "RX"},
             "Carrier": {cost: 12, reqs: [{req: "Fighters", reqLvl: 1}, {req: "Ship Size", reqLvl: 5}], type: "CV"}, 
             "Battle Carrier": {cost: 20, reqs: [{req: "Advanced Construction", reqLvl: 2}, {req: "Ship Size", reqLvl: 5}], type: "BV"},
             "Fighter 1": {cost: 5, reqs: [{req: "Fighters", reqLvl: 1}], type: "F1"},
@@ -929,9 +1049,15 @@ function renderSidebarTech() {
                 const isFinalized = finalizedTurns[currentSelectedTurn];
                 const card = document.createElement('div');
                 card.className = 'carousel-card';
+
+                const shipData = gameRules.ships[shipName];
+                const type = shipData.type || 'N/A';
+                const cost = shipData.cost;
+                /*                
                 card.innerHTML = `
                     <strong style='color:#00adb5;'>${shipName}</strong><br>
-                    <span style='font-size:11px;'>Cost: ${config.cost} CP</span><br>
+                    <strong style='color:#00adb5;'>(${type})</strong><br>
+                    <span style='font-size:11px;'>Cost: ${cost} CP</span><br>
                     <span style='font-size:10px; color:#ffb703;'>Reqs: ${requirementsTextList.join(', ')}</span><br>
                     <div style='margin-top:6px;'>
                         <input type='number' id='qty-${shipName}' min='1' value='1' style='width:40px; font-size:11px; padding:1px;'>
@@ -941,6 +1067,27 @@ function renderSidebarTech() {
                         ${isFinalized ? 'disabled' : ''}
                         onclick='tryAddShip("${shipName}")'>Add to List</button>
                 `;
+                */
+                
+                card.innerHTML = `
+                    <strong style='color:#00adb5; cursor:help;'
+                      onmouseenter='showTooltip(event, "${shipName}")'
+                      onmousemove='moveTooltip(event)'
+                      onmouseleave='hideTooltip()'>
+                      ${shipName}
+                    </strong>
+                    <strong style='color:#00adb5;'>(${type})</strong><br>
+                    <span style='font-size:11px;'>Cost: ${cost} CP</span><br>
+                    <span style='font-size:10px; color:#ffb703;'>Reqs: ${requirementsTextList.join(', ')}</span><br>
+                    <div style='margin-top:6px;'>
+                        <input type='number' id='qty-${shipName}' min='1' value='1' style='width:40px; font-size:11px; padding:1px;'>
+                        <span style='font-size:11px; margin-left: 5px; color: #888;'>Turn ${currentSelectedTurn}</span>
+                    </div>
+                    <button class='btn' style='margin-top:6px; padding:2px 8px; font-size:10px;'
+                        ${isFinalized ? 'disabled' : ''}
+                        onclick='tryAddShip("${shipName}")'>Add to List</button>
+                `;
+
                 if ((createdCard >= currentShipIndex) && (createdCard < maxShipDisplayed)) {
                     container.appendChild(card);
                 } else if (createdCard >= maxShipDisplayed) {
@@ -949,6 +1096,144 @@ function renderSidebarTech() {
                 createdCard++;
             }
         }
+    }
+
+
+    /*
+    function showTooltip(event, shipName, cost, type) {
+        const tooltip = document.getElementById('ship-detail-tooltip');
+        
+        // Construimos la estructura interna del tooltip con los datos
+        tooltip.innerHTML = `
+            <h4>${shipName}</h4>
+            <div class='stat-row'>
+                <span class='stat-label'>Type:</span>
+                <span class='stat-value'>${type}</span>
+            </div>
+            <div class='stat-row'>
+                <span class='stat-label'>Base Cost:</span>
+                <span class='stat-value'>${cost} CP</span>
+            </div>
+        `;
+        
+        tooltip.style.display = 'block';
+        moveTooltip(event);
+    }
+    */
+
+    /*
+    function showTooltip(event, shipName) {
+        const tooltip = document.getElementById('ship-detail-tooltip');
+        
+        // 1. Obtener la información completa desde nuestro objeto de reglas unificado
+        const shipData = gameRules.ships[shipName] || {};
+        
+        const type = shipData.type || 'N/A';
+        const cost = shipData.cost || 0;
+        const hull_size = shipData.hull_size !== undefined ? shipData.hull_size : 'N/A';
+        const attack = shipData.attack !== undefined ? shipData.attack : 'N/A';
+        const defense = shipData.defense !== undefined ? shipData.defense : 'N/A';
+        const maintenance = shipData.maintenance !== undefined ? shipData.maintenance : 'N/A';
+        const notes = shipData.notes || 'No special rules.';
+
+        // 2. Construir la estructura visual interna con clases CSS que ya tienes definidas
+        tooltip.innerHTML = `
+            <h4 style="margin: 0 0 8px 0; border-bottom: 1px solid #00adb5; padding-bottom: 4px; color: #ffb703;">${shipName}</h4>
+            
+            <div class='stat-row' style='display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 11px;'>
+                <span class='stat-label' style='color: #888;'>Clase / Tipo:</span>
+                <span class='stat-value' style='color: #00adb5; font-weight: bold;'>${type}</span>
+            </div>
+            <div class='stat-row' style='display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 11px;'>
+                <span class='stat-label' style='color: #888;'>Coste CP:</span>
+                <span class='stat-value' style='color: #e5e5e9; font-weight: bold;'>${cost} CP</span>
+            </div>
+            <div class='stat-row' style='display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 11px;'>
+                <span class='stat-label' style='color: #888;'>Tamaño de Casco (Hull):</span>
+                <span class='stat-value' style='color: #e5e5e9;'>${hull_size}</span>
+            </div>
+            <div class='stat-row' style='display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 11px;'>
+                <span class='stat-label' style='color: #888;'>Ataque / Defensa:</span>
+                <span class='stat-value' style='color: #e5e5e9;'>${attack} / ${defense}</span>
+            </div>
+            <div class='stat-row' style='display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 11px;'>
+                <span class='stat-label' style='color: #888;'>Mantenimiento:</span>
+                <span class='stat-value' style='color: #ffb703;'>${maintenance} LP</span>
+            </div>
+            
+            <div style='margin-top: 8px; border-top: 1px solid #3a3a4c; padding-top: 6px; font-size: 10px; color: #aaa; font-style: italic; line-height: 1.3;'>
+                <strong>Notas de Reglas:</strong><br>
+                ${notes}
+            </div>
+        `;
+
+        tooltip.style.display = 'block';
+        moveTooltip(event);
+    }
+    */
+
+    function showTooltip(event, shipName) {
+        const tooltip = document.getElementById('ship-detail-tooltip');
+        
+        // 1. Obtener la información de las reglas
+        const shipData = gameRules.ships[shipName] || {};
+        
+        const type = shipData.type || 'N/A';
+        const cost = shipData.cost || 0;
+        const hull_size = shipData.hull_size !== undefined ? shipData.hull_size : 'N/A';
+        const attack = shipData.attack !== undefined ? shipData.attack : 'N/A';
+        const defense = shipData.defense !== undefined ? shipData.defense : 'N/A';
+        const maintenance = shipData.maintenance !== undefined ? shipData.maintenance : 'N/A';
+        const notes = shipData.notes || 'No special rules.';
+
+        // 2. Insertar HTML optimizado con Grid y scroll
+        tooltip.innerHTML = `
+            <h4>${shipName} <span style="font-size: 9px; color: #888; float: right;">(${type})</span></h4>
+            
+            <div class="stats-grid">
+                <div class="stat-cell">
+                    <span class="stat-lbl">Hull:</span>
+                    <span class="stat-val" style="color: #e5e5e9;">${hull_size}</span>
+                </div>
+                <div class="stat-cell">
+                    <span class="stat-lbl">Cost:</span>
+                    <span class="stat-val" style="color: #2ecc71;">${cost}</span>
+                </div>
+                <div class="stat-cell">
+                    <span class="stat-lbl">Atk:</span>
+                    <span class="stat-val" style="color: #2ecc71;">${attack}</span>
+                </div>
+                <div class="stat-cell">
+                    <span class="stat-lbl">Def:</span>
+                    <span class="stat-val" style="color: #e74c3c;">${defense}</span>
+                </div>
+            </div>
+            
+            <div class="stat-cell" style="display: flex; justify-content: space-between; margin-bottom: 5px; padding: 0 4px;">
+                <span class="stat-lbl" style="font-weight: bold;">Mantenimiento:</span>
+                <span class="stat-val" style="color: #ffb703;">${maintenance} LP</span>
+            </div>
+            
+            <div class="notes-box">
+                <strong>Notes:</strong> ${notes}
+            </div>
+        `;
+
+        tooltip.style.display = 'block';
+        moveTooltip(event);
+    }
+
+
+    function moveTooltip(event) {
+        const tooltip = document.getElementById('ship-detail-tooltip');
+        // Desplazamiento de 15px en X e Y respecto al puntero del mouse para que no tape el cursor
+        tooltip.style.left = (event.pageX + 15) + 'px';
+        tooltip.style.top = (event.pageY + 15) + 'px';
+    }
+
+    function hideTooltip() {
+        const tooltip = document.getElementById('ship-detail-tooltip');
+        tooltip.style.display = 'none';
     }
 
     function tryResearchTech(techName, level, cost) {
@@ -1435,5 +1720,7 @@ function renderSidebarTech() {
     toggleSidebar();
     calculateAndValidate();
 </script>
+<div id="ship-detail-tooltip" class="ship-tooltip"></div>
+
 </body>
 </html>
