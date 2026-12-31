@@ -362,7 +362,7 @@
                 min-height: 100px !important;
                 height: 125px !important;
                 */
-                
+
                 /* Control de desbordamiento de texto interno */
                 overflow: hidden;
                 display: flex;
@@ -441,7 +441,7 @@
                     <tr id='header-turns-row'>
                         <th style='width:100px;'>Production Item</th>
                         <th id='th-turn-1'>Turn 1</th>
-                        <th id='th-turn-2'>Turn 2</th>
+                        <!-- th id='th-turn-2'>Turn 2 </th -->
                     </tr>
                 </thead>
                 <tbody>
@@ -668,12 +668,12 @@
     };
 
     let firstGrid = true;
-    let activeTurns = 2;
+    let activeTurns = 1;
     let currentSelectedTurn = 1;
     const finalizedTurns = {};
     let turnProductions = {
         1: [],
-        2: []
+//        2: []
     };
     let turnResearch = {
         1: null,
