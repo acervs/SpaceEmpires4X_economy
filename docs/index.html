@@ -375,7 +375,7 @@
             /* Asegura que el texto largo no estire la tarjeta */
             .carousel-card strong {
                 color: #00adb5;
-                font-size: 0.8rem;
+                font-size: 1.0rem;
             }
 
             input[type='number'] {
@@ -1034,7 +1034,7 @@
                       onmousemove='moveTooltip(event)'
                       onmouseleave='hideTooltip()'>
                       ${type}</strong>
-                    <span style='font-size:11px;'>Cost: ${cost} CP</span><br>
+                    <span style='font-size:11px;'>Cost: ${cost} CP</span>
                     <span style='font-size:10px; color:#ffb703;'>Reqs: ${requirementsTextList.join(', ')}</span><br>
                     <div style='margin-top:6px;'>
                         <span style='font-size:10px; color:#ffb703;'>Build:</span>
@@ -1553,7 +1553,7 @@
             if (!hiddenCpEl) {
                 hiddenCpEl = document.createElement('input');
                 hiddenCpEl.type = 'hidden';
-                hiddenCpEl.id = `rem_cp_hidden_${t}`;
+                hiddenCpEl.id = `rem_cp_hidden_${t}`; 
                 document.body.appendChild(hiddenCpEl);
             }
             hiddenCpEl.value = finalRemainingCp;
