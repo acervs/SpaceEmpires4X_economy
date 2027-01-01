@@ -75,7 +75,7 @@
             font-size: 13px;
             background-color: #22222d;
         }
-        table.prod-table th:first-child, 
+        table.prod-table th:first-child,
         table.prod-table td:first-child {
             position: sticky;
             left: 0;
@@ -159,7 +159,8 @@
         }
         .alert-box {
             margin-top: 15px;
-            padding: 10px;            border-radius: 4px;
+            padding: 10px;
+            border-radius: 4px;
             font-size: 13px;
             display: none;
         }
@@ -174,7 +175,9 @@
             border-left: 5px solid #27ae60;
         }
         .carousel-container {
-            position: relative;
+            position: sticky;
+            left: 0;
+            z-index: 10;
             background-color: #121216;
             padding: 12px;
             border-radius: 6px;
@@ -189,8 +192,7 @@
         .carousel-items {
             display: flex;
             gap: 10px;
-            overflow-x: auto;
-            scrollbar-width: thin;
+            overflow-x: hidden;
             width: 100%;
         }
         .carousel-card {
@@ -248,6 +250,8 @@
             background-color: #2ecc71 !important;
             color: #fff !important;
         }
+
+        /* Tooltip Flotante de Naves - Cambiado a FIXED para evitar scroll vacío */
         .ship-tooltip {
             display: none;
             position: fixed;
@@ -307,70 +311,100 @@
             pointer-events: auto;
         }
 
-        @media (max-width: 992px) {
-            .split-layout {
-                flex-direction: column;
-            }
-            .sidebar {
-                width: 100%;
-                flex: none;
-            }
-        }
-
         @media (max-width: 768px) {
             html {
-                font-size: 13px;
+                font-size: 14px;
             }
             body {
-                padding: 5px;
+                padding: 8px;
             }
             .container {
-                padding: 10px;
+                padding: 12px;
                 border-radius: 4px;
             }
-            h1 { font-size: 1.4rem; }
-            h2 { font-size: 1.2rem; }
-            h3 { font-size: 1.05rem; }
+            h1 { font-size: 1.5rem; }
+            h2 { font-size: 1.25rem; }
+            h3 { font-size: 1.1rem; }
+            .split-layout {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .sidebar, .main-sheet {
+                min-width: 100%;
+                box-sizing: border-box;
+                padding: 12px;
+            }
             table.prod-table th, table.prod-table td {
-                padding: 4px 6px;
-                font-size: 11px;
+                padding: 5px 8px;
+                font-size: 0.8rem;
             }
             table.prod-table th:first-child,
             table.prod-table td:first-child {
-                min-width: 130px !important;
-                font-size: 11px;
+                min-width: 140px !important;
+                white-space: normal;
+                word-break: break-word;
             }
+            /*
             .carousel-card {
+                flex: 0 0 calc(50% - 5px);
+                font-size: 0.75rem;
+                min-height: 100px;
+            }
+            */
+            .carousel-card {
+                /* Fuerza a que cada tarjeta ocupe exactamente el 50% del contenedor menos el espacio del gap */
                 flex: 0 0 calc(50% - 5px) !important;
                 max-width: calc(50% - 5px) !important;
                 width: calc(50% - 5px) !important;
+                box-sizing: border-box;
+
+                /* Asegura una altura mínima y máxima uniforme/
+                min-height: 100px !important;
+                height: 125px !important;
+                */
+
+                /* Control de desbordamiento de texto interno */
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
                 padding: 6px !important;
-                font-size: 0.75rem;
+
+                font-size: 0.7rem;
             }
+
+            /* Asegura que el texto largo no estire la tarjeta */
             .carousel-card strong {
-                font-size: 0.95rem;
+                color: #00adb5;
+                font-size: 1.0rem;
             }
+
             input[type='number'] {
-                width: 55px;
-                font-size: 11px;
+                width: 60px;
+                font-size: 0.8rem;
             }
             .btn {
-                padding: 4px 8px;
-                font-size: 11px;
+                padding: 6px 10px;
+                font-size: 0.75rem;
+            }
+            .sidebar {
+                flex: none;
+                width: 100%;
+            }
+            .sidebar.collapsed {
+                height: 0;
+                padding: 0;
+                border: none;
+                margin: 0;
             }
         }
-        
         @media (max-width: 480px) {
-            table.prod-table th:first-child,
-            table.prod-table td:first-child {
-                min-width: 110px !important;
-                font-size: 10px;
-            }
-            .carousel-card {
-                flex: 0 0 100% !important;
-                max-width: 100% !important;
-                width: 100% !important;
-            }
+          table.prod-table th:first-child,
+          table.prod-table td:first-child {
+              min-width: 100px !important;
+              font-size: 0.7rem;
+              padding: 4px 6px;
+          }
         }
     </style>
 </head>
@@ -407,6 +441,7 @@
                     <tr id='header-turns-row'>
                         <th style='width:100px;'>Production Item</th>
                         <th id='th-turn-1'>Turn 1</th>
+                        <!-- th id='th-turn-2'>Turn 2 </th -->
                     </tr>
                 </thead>
                 <tbody>
@@ -471,7 +506,7 @@
         </div>
     </div>
 
-    <div style='display:flex; justify-content:space-between; align-items:center; margin-top:15px; margin-bottom:15px; flex-wrap:wrap; gap:10px;'>
+    <div style='display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; gap:10px;'>
         <div style='display:flex; align-items:center; gap:10px; flex-wrap:wrap;'>
             <span>Turn (special use only):</span>
             <select id='active-turn-selector' onchange='changeSelectedTurn()' style='font-size:13px; background:#121216; color:#fff; border:1px solid #4f4f66; padding: 4px; border-radius:4px;'>
@@ -588,6 +623,7 @@
             },
             "Battleship": {cost: 20, reqs: [{req: "Ship Size", reqLvl: 5}], type: "BB",
                       hull_size: 3,class: "A",attack: 5,defense: 2,maintenance: 1, notes: "Can equip Tractor Beams with Adv. Con. 1.",
+
             },
             "Dreadnaught": {cost: 24, reqs: [{req: "Ship Size", reqLvl: 6}], type: "DD",
                       hull_size: 3, class: "A", attack: 6,defense: 3,maintenance: 1,notes:"Can equip Shield Projectors with Adv. Con. 1.",
@@ -597,117 +633,37 @@
                       notes:"Can equip Attack 4 with Adv. Con. 1. Each hit does 2 damage. May not retreat. May carry 3 Fighters. Fighters attack at +1. Only Fighters get fleet size bonus and automatic hit on 1."
             },
             "Transport": {cost: 6, reqs: [{req: "Ship Size", reqLvl: 1}], type: "Tran",
-                      hull_size: 1, class: "E", attack: 1,defense: "1/2", maintenance: 1,
-                      notes:"May carry up to 6 ground units/fighters. May not explore. Ground Combat 3 yields +1 Defense Strength. May equip Anti-Replicator Tech."
             },
-            "Base": {cost: 12, reqs: [{req: "Ship Size", reqLvl: 2}], type: "Base",
-                      hull_size: 3, class: "A", attack: 7,defense: 2, maintenance: 0,
-                      notes:"No maintenance cost. Max 1 per Colony. Immobile. Automatic free upgrades. Adv. Bases (req. Adv. Con. 1) may be built at MS Pipeline end. May equip Exploration 2, Scanners. No SY required."
-            },
+            "Base": {cost: 12, reqs: [{req: "Ship Size", reqLvl: 2}], type: "Base"},
             "Starbase": {cost: 12, reqs: [{req: "Advanced Construction", reqLvl: 2 }],
-                        type: "Starbase",
-                        hull_size: 4, class: "A", attack: 7,defense: 2, maintenance: 0,
-                        notes:"No maintenance cost. Max 1 per Colony. Immobile. Automatic free upgrades. Built from Bases at full colonies, count as 1 SY, and attack twice. May equip Exploration 2, Scanners. No SY required."
-                        },
-            "Defense Sat": {cost: 6, reqs: [{req: "Ship Size", reqLvl: 1}], type: "DSN",
-                      hull_size: 1, class: "B", attack: 4,defense: 1, maintenance: 0,
-                      notes:"No maintenance cost. Max 1 per Colony. Immobile. Automatic free upgrades. No SY required."
-            },
-            "Colony Ship": {cost: 8, reqs: [{req: "Ship Size", reqLvl: 1}], type: "CO",
-                      hull_size: 1, class: "N/A", attack: "N/A",defense: "N/A", maintenance: 0,
-                      notes:"No maintenance cost. May not retreat. Max Move Tech 1. Colonizes planets (Terraform 1 for Barren). Destroyed during movement if there are unopposed enemy combat ships present."
-            },
-            "Facility": {cost: 5, reqs: [{req: "Ship Size", reqLvl: 1}], type: "FAC",
-                      hull_size: 0, class: "N/A", attack: "N/A",defense: "N/A", maintenance: 0,
-                      notes:"Max one IC, RC, LC, or TC per colony. Can only be removed at start of income phase."
-            },
-            "Decoy": {cost: 1, reqs: [{req: "Ship Size", reqLvl: 1}], type: "Decoy",
-                      hull_size: 0, class: "N/A", attack: "N/A",defense: "N/A", maintenance: 0,
-                      notes:"Automatically removed in combat. Upgrades its Move Tech automatically. Purchased during the Economic Phase at a friendly producing colony. No SY required."
-            },
-            "MS Pipeline": {cost: 3, reqs: [{req: "Ship Size", reqLvl: 1}], type: "MS",
-                      hull_size: 1, class: "N/A", attack: "N/A",defense: "N/A", maintenance: 0,
-                      notes:"No maintenance cost. May not retreat. Max Move Tech 1. Destroyed during movement if there are unopposed enemy combat ships present. Can give a CP bonus from trade and a movement bonus to ships."
-            },
-            "Mining Ship": {cost: 5, reqs: [{req: "Ship Size", reqLvl: 1}], type: "Miner",
-                      hull_size: 1, class: "N/A", attack: "N/A", defense: "N/A", maintenance: 0,
-                      notes:"No maintenance cost. May not retreat. Max Move Tech 1. Destroyed during movement if there are unopposed enemy combat ships present. Can pick up minerals and Space Wrecks."
-            },
+                        type: "Starbase"},
+            "Defense Sat": {cost: 6, reqs: [{req: "Ship Size", reqLvl: 1}], type: "DefSat"},
+            "Colony Ship": {cost: 8, reqs: [{req: "Ship Size", reqLvl: 1}], type: "CO"},
+            "Facility": {cost: 5, reqs: [{req: "Ship Size", reqLvl: 1}], type: "FAC"},
+            "Decoy": {cost: 1, reqs: [{req: "Ship Size", reqLvl: 1}], type: "Decoy"},
+            "MS Pipeline": {cost: 3, reqs: [{req: "Ship Size", reqLvl: 1}], type: "MS"},
+            "Mining Ship": {cost: 5, reqs: [{req: "Ship Size", reqLvl: 1}], type: "Miner"},
             "Advanced Mining Ship": {cost: 5, reqs: [{req: "Advanced Construction", reqLvl: 2 }],
-                        type: "MinerX",
-                      hull_size: 1, class: "N/A", attack: "N/A", defense: "N/A", maintenance: 0,
-                      notes:"No maintenance cost. May not retreat. Destroyed during movement if there are unopposed enemy combat ships present. Can pick up minerals and Space Wrecks. Auto upgrade Move & Terraform."
-                        },
-            "Ship Yard": {cost: 6, reqs: [{req: "Ship Size", reqLvl: 1}], type: "SY",
-                      hull_size: 1, class:"C", attack: 3, defense: 0, maintenance: 0,
-                      notes: "No maintenance cost. Max 1 SY per turn per producing colony. May equip Exploration 2. Auto upgrade for free. No SY required",
-            },
-            "Infantry": {cost: 2, reqs: [{req: "Ground", reqLvl: 1}], type: "Inf",
-                      hull_size: 1, class:"D", attack: 5, defense: 1, maintenance: 0,
-                      notes: "No maintenance cost. No SY required.",
-            },
-            "Marines": {cost: 3, reqs: [{req: "Ground", reqLvl: 2}], type: "Mar",
-                      hull_size: 2, class:"C/D", attack: "6/5", defense: 1, maintenance: 0,
-                      notes: "No maintenance cost. No SY required.",
-            },
-            "Heavy Inf.": {cost: 3, reqs: [{req: "Ground", reqLvl: 2}], type: "HI",
-                      hull_size: 2, class:"D/C", attack: "4/6", defense: 2, maintenance: 0,
-                      notes: "No maintenance cost. No SY required.",
-            },
-            "Grav. Armor": {cost: 4, reqs: [{req: "Ground", reqLvl: 3}], type: "Grav",
-                      hull_size: 2, class:"C", attack: 6, defense: 2, maintenance: 0,
-                      notes: "No maintenance cost. No SY required.",
-            },
+                        type: "MinerX"},
+            "Ship Yard": {cost: 6, reqs: [{req: "Ship Size", reqLvl: 1}], type: "SY"},
+            "Infantry": {cost: 2, reqs: [{req: "Ground", reqLvl: 1}], type: "Inf"},
+            "Space Marines": {cost: 3, reqs: [{req: "Ground", reqLvl: 2}], type: "Mar"},
+            "Heavy Inf.": {cost: 3, reqs: [{req: "Ground", reqLvl: 2}], type: "HI"},
+            "Grav. Armor": {cost: 4, reqs: [{req: "Ground", reqLvl: 3}], type: "Grav"},
             "Cyb. Armor": {cost: 5, reqs: [{req: "Ground", reqLvl: 3},
-                     {req: "Advanced Construction", reqLvl: 2 }], type: "Cyb",
-                      hull_size: 3, class:"B", attack: 8, defense: 3, maintenance: 0,
-                      notes: "No maintenance cost. No SY required.",
-                     },
-            "Boarding Ship": {cost: 12, reqs: [{req: "Boarding", reqLvl: 1}], type: "BD",
-                      hull_size: 2, class: "F", attack: "5/6", defense: 0, maintenance: 1,
-                      notes:"Attack Strength F6 if Boarding 2. Attack Strength F1 against targets that they cannot board and Attack Tech 0."
-            },
-            "Raider": {cost: 12, reqs: [{req: "Cloaking", reqLvl: 1}], type: "R",
-                      hull_size: 2, class: "A/D", attack: "4/5", defense: 0, maintenance: 1,
-                      notes:"Nebulae defeat Cloaking. Attack Strength 5 at Cloaking 2. Attack Class D if scanned, A otherwise; +1 first round if unscanned."
-            },
+                     {req: "Advanced Construction", reqLvl: 2 }], type: "Cyb"},
+            "Boarding Ship": {cost: 12, reqs: [{req: "Boarding", reqLvl: 1}], type: "BD"},
+            "Raider": {cost: 12, reqs: [{req: "Cloaking", reqLvl: 1}], type: "R"},
             "Advanced Raider": {cost: 12, reqs: [{req: "Cloaking", reqLvl: 1},
-                    {req: "Advanced Construction", reqLvl: 3 }], type: "RX",
-                      hull_size: 2, class: "A/D", attack: "4/5", defense: 0, maintenance: 1,
-                      notes:"Nebulae defeat Cloaking. Attack Strength 5 at Cloaking 2. Attack Class D if scanned, A otherwise; +1 first round if unscanned. May equip Attack 3, Defense 3, Fast 2, Drop Ships and carry 1 ground unit."
-             },
-            "Carrier": {cost: 12, reqs: [{req: "Fighters", reqLvl: 1}], type: "CV",
-                      hull_size: 1, class: "E", attack: 3, defense: 0, maintenance: 1,
-                      notes:"Requires Fighter 1. Carries up to 3 fighter squadrons. CV may shoot but cannot be targeted if any friendly fighters are present."
-            },
-            "Battle Carrier": {cost: 20, reqs: [{req: "Advanced Construction", reqLvl: 2}, {req: "Fighters", reqLvl: 1}], type: "BV",
-                      hull_size: 3, class: "B", attack: 5, defense: 1, maintenance: 1,
-                      notes:"As CV but carries up to 6 fighter squadrons. May equip Fast 2 and Exploration 2. Immune to Mines (Anti-Sensor Hull)"
-            },
-            "Fighter 1": {cost: 5, reqs: [{req: "Fighters", reqLvl: 1}], type: "F1",
-                      hull_size: 1, class: "B", attack: 5, defense: 0, maintenance: 1,
-                      notes:""
-            },
-            "Fighter 2": {cost: 5, reqs: [{req: "Fighters", reqLvl: 2}], type: "F2",
-                      hull_size: 1, class: "B", attack: 6, defense: "0/1", maintenance: 1,
-                      notes:"Second defense is against Point Defense."
-            },
-            "Fighter 3": {cost: 5, reqs: [{req: "Fighters", reqLvl: 3}], type: "F3",
-                       hull_size: 1, class: "B", attack: 7, defense: "1/2", maintenance: 1,
-                      notes:"Second defense is against Point Defense."
-            },
-            "Fighter 4": {cost: 5, reqs: [{req: "Fighters", reqLvl: 4}], type: "F4",
-                       hull_size: 1, class: "B", attack: 8, defense: 2, maintenance: 1,
-                      notes:"Second defense is against Point Defense."
-            },
-            "Mines": {cost: 5, reqs: [{req: "Mines", reqLvl: 1}], type: "Mines",
-                       hull_size: 1, class: "N/A", attack: "N/A", defense: "N/A", maintenance: 1,
-                      notes:"No maintenance cost. No Tech. Max Move 1, cannot enter enemy-occupied hex. After minesweeping, each mine destroys one ship of the mine player’s choice (or inflicts one point of damage to a Titan) and is itself removed."
-            },
-            "Mine Sweeper": {cost: 5, reqs: [{req: "Mine Sweeper", reqLvl: 1}], type: "SW",
-                       hull_size: 1, class: "E", attack: 1, defense: 0, maintenance: 1,
-                      notes:"Ship removes Mine Sweep mines before combat."
-            }
+                    {req: "Advanced Construction", reqLvl: 3 }], type: "RX"},
+            "Carrier": {cost: 12, reqs: [{req: "Fighters", reqLvl: 1}, {req: "Ship Size", reqLvl: 5}], type: "CV"},
+            "Battle Carrier": {cost: 20, reqs: [{req: "Advanced Construction", reqLvl: 2}, {req: "Ship Size", reqLvl: 5}], type: "BV"},
+            "Fighter 1": {cost: 5, reqs: [{req: "Fighters", reqLvl: 1}], type: "F1"},
+            "Fighter 2": {cost: 5, reqs: [{req: "Fighters", reqLvl: 2}], type: "F2"},
+            "Fighter 3": {cost: 5, reqs: [{req: "Fighters", reqLvl: 3}], type: "F3"},
+            "Fighter 4": {cost: 5, reqs: [{req: "Fighters", reqLvl: 4}], type: "F4"},
+            "Mines": {cost: 5, reqs: [{req: "Mines", reqLvl: 1}], type: "Mines"},
+            "Mine Sweeper": {cost: 5, reqs: [{req: "Mine Sweeper", reqLvl: 1}], type: "SW"}
         }
     };
 
@@ -716,7 +672,8 @@
     let currentSelectedTurn = 1;
     const finalizedTurns = {};
     let turnProductions = {
-        1: []
+        1: [],
+//        2: []
     };
     let turnResearch = {
         1: null,
@@ -1002,7 +959,7 @@
                       let titleColor = '#e74c3c';
                       card.className += ' disabled-card';
                       let buttonHtml = `
-                          <button class='btn btn-danger' style='margin-top:6px; padding:3px 10px; font-size:10px;' 
+                          <button class='btn btn-danger' style='margin-top:6px; padding:3px 10px; font-size:10px;'
                               onclick='removeResearch(${currentSelectedTurn})'>
                               Cancel Research
                           </button>
@@ -1012,7 +969,8 @@
                           <span style='font-size:11px;'>Cost: ${cost} RP</span><br>
                           ${buttonHtml}
                       `;
-                    } else {
+                    }
+                    else {
                     card.innerHTML = `
                         <strong style='color:#2ec4b6;'>${techName} Lvl ${nextLvl}</strong><br>
                         <span style='font-size:11px;'>Cost: ${cost} RP</span><br>
@@ -1071,7 +1029,7 @@
                 const cost = shipData.cost;
 
                 card.innerHTML = `
-                    <strong 
+                    <strong
                       onclick='handleMobileTooltip(event, "${shipName}")'
                       onmouseenter='showTooltip(event, "${shipName}")'
                       onmousemove='moveTooltip(event)'
@@ -1149,6 +1107,7 @@
 
     function moveTooltip(event) {
         const tooltip = document.getElementById('ship-detail-tooltip');
+        // Usamos clientX/clientY para position: fixed para asegurar una alineación perfecta sin scroll vacío
         tooltip.style.left = (event.clientX + 15) + 'px';
         tooltip.style.top = (event.clientY + 15) + 'px';
     }
@@ -1163,6 +1122,7 @@
         showTooltip(event, shipName);
 
         const tooltip = document.getElementById('ship-detail-tooltip');
+        // En móvil con FIXED usamos clientX/clientY para evitar desfasajes por scroll
         tooltip.style.left = (event.clientX - 100) + 'px';
         tooltip.style.top = (event.clientY - 130) + 'px';
     }
@@ -1392,7 +1352,7 @@
         if (!file) return;
 
         const reader = new FileReader();
-        reader.onload = function(e) { 
+        reader.onload = function(e) {
             try {
                 const importedData = JSON.parse(e.target.result);
                 if (!importedData.activeTurns || !importedData.turnProductions) {
@@ -1594,7 +1554,7 @@
             if (!hiddenCpEl) {
                 hiddenCpEl = document.createElement('input');
                 hiddenCpEl.type = 'hidden';
-                hiddenCpEl.id = `rem_cp_hidden_${t}`;
+                hiddenCpEl.id = `rem_cp_hidden_${t}`; 
                 document.body.appendChild(hiddenCpEl);
             }
             hiddenCpEl.value = finalRemainingCp;
