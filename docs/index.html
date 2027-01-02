@@ -1114,13 +1114,14 @@
         const type = shipData.type || 'N/A';
         const cost = shipData.cost || 0;
         const hull_size = shipData.hull_size !== undefined ? shipData.hull_size : 'N/A';
+        const shipclass = shipData.class !== undefined ? shipData.class : 'N/A';
         const attack = shipData.attack !== undefined ? shipData.attack : 'N/A';
         const defense = shipData.defense !== undefined ? shipData.defense : 'N/A';
         const maintenance = shipData.maintenance !== undefined ? shipData.maintenance : 'N/A';
         const notes = shipData.notes || 'No special rules.';
 
         tooltip.innerHTML = `
-            <h4>${shipName} <span style="font-size: 9px; color: #888; float: right;">(${type})</span></h4>
+            <h4>${shipName} (${type})<span style="color: #e5e5e9; float: right;">${shipclass} ${attack} ${defense}</span></h4>
             <div class="stats-grid">
                 <div class="stat-cell">
                     <span class="stat-lbl">Hull:</span>
@@ -1128,20 +1129,16 @@
                 </div>
                 <div class="stat-cell">
                     <span class="stat-lbl">Cost:</span>
-                    <span class="stat-val" style="color: #2ecc71;">${cost}</span>
+                    <span class="stat-val" style="color: #e5e5e9;">${cost}</span>
                 </div>
                 <div class="stat-cell">
                     <span class="stat-lbl">Atk:</span>
-                    <span class="stat-val" style="color: #2ecc71;">${attack}</span>
+                    <span class="stat-val" style="color: #2ecc71;">${shipclass} ${attack}</span>
                 </div>
                 <div class="stat-cell">
                     <span class="stat-lbl">Def:</span>
                     <span class="stat-val" style="color: #e74c3c;">${defense}</span>
                 </div>
-            </div>
-            <div class="stat-cell" style="display: flex; justify-content: space-between; margin-bottom: 5px; padding: 0 4px;">
-                <span class="stat-lbl" style="font-weight: bold;">Mantenimiento:</span>
-                <span class="stat-val" style="color: #ffb703;">${maintenance} LP</span>
             </div>
             <div class="notes-box">
                 <strong>Notes:</strong> ${notes}
