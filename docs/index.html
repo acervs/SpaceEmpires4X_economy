@@ -22,7 +22,7 @@
             box-shadow: 0 4px 15px rgba(0,0,0,0.6);
         }
         h1, h2, h3 {
-            color: #00adb5; 
+            color: #00adb5;
             margin-top: 0;
             margin-bottom: 10px;
         }
@@ -112,7 +112,7 @@
             padding: 3px;
             text-align: center;
             font-weight: bold;
-        } 
+        }
         .btn {
             background-color: #00adb5;
             color: white;
@@ -157,7 +157,7 @@
         .btn-info:hover {
             background-color: #8e44ad;
         }
-        .alert-box {
+        .alert-box { 
             margin-top: 15px;
             padding: 10px;
             border-radius: 4px;
@@ -240,7 +240,7 @@
             border-radius: 4px;
             user-select: none;
         }
-        .carousel-btn:hover { 
+        .carousel-btn:hover {
             background: #008f95;
         }
         .active-column-highlight {
@@ -443,6 +443,12 @@
 
                     <tr style='background-color:#2a1b1b;'><td><strong>Remaining CP (Before Ships)</strong></td><td class='calc-val' data-row='remaining_cp_pre'>0</td></tr>
                     <tr style='background-color:#341b1b;'><td><strong>Final Remaining CP (After Ships)</strong></td><td class='calc-val' data-row='remaining_cp'>0</td></tr>
+
+                    <tr class='header-row'><td>TEMPORAL POINTS (TP)</td></tr>
+                    <tr><td>TP Carryover</td><td class='cell-container' data-row='tp_carryover'></td></tr>
+                    <tr><td>TP Income</td><td class='cell-container' data-row='tp_income'></td></tr>
+                    <tr><td>TP Expenditures</td><td class='cell-container' data-row='tp_expenditures'></td></tr>
+                    <tr style='background-color:#241c2c;'><td><strong>Remaining TP</strong></td><td class='calc-val' data-row='remaining_tp'>0</td></tr>
                 </tbody>
             </table>
 
@@ -549,7 +555,7 @@
             techPrereqs[tech][lvl] = {};
             if (lvl > startingTechs[tech] + 1) {
                 techPrereqs[tech][lvl][tech] = lvl - 1;
-            }
+            } 
         }
     });
 
@@ -586,7 +592,6 @@
             },
             "Battleship": {cost: 20, reqs: [{req: "Ship Size", reqLvl: 5}], type: "BB",
                       hull_size: 3,class: "A",attack: 5,defense: 2,maintenance: 1, notes: "Can equip Tractor Beams with Adv. Con. 1.",
-
             },
             "Dreadnaught": {cost: 24, reqs: [{req: "Ship Size", reqLvl: 6}], type: "DD",
                       hull_size: 3, class: "A", attack: 6,defense: 3,maintenance: 1,notes:"Can equip Shield Projectors with Adv. Con. 1.",
@@ -712,14 +717,12 @@
 
     const shipList = Object.keys(gameRules.ships);
 
-
     let firstGrid = true;
     let activeTurns = 1;
     let currentSelectedTurn = 1;
     const finalizedTurns = {};
     let turnProductions = { 1: [] };
-    
-    // turnResearch as arrays instead of null/single values
+
     let turnResearch = {
         1: [],
         2: []
@@ -776,7 +779,7 @@
                         input.step = '5';
                     }
 
-                    const isCarryoverRow = (rowId === 'lp_carryover' || rowId === 'rp_carryover' || rowId === 'cp_carryover');
+                    const isCarryoverRow = (rowId === 'lp_carryover' || rowId === 'rp_carryover' || rowId === 'cp_carryover' || rowId === 'tp_carryover');
                     if (isCarryoverRow && t > 1) {
                         input.disabled = true;
                         input.style.backgroundColor = '#22222d';
@@ -794,7 +797,7 @@
                     cell.appendChild(input);
                 }
                 row.appendChild(cell);
-            } 
+            }
         });
         firstGrid = false;
     }
@@ -845,7 +848,8 @@
         const rowsToReset = [
             'lp_carryover', 'lp_income', 'lp_maintenance', 'lp_turn_bid', 'lp_placed_colony', 'lp_extra_offset',
             'rp_carryover', 'rp_income', 'rp_extra_offset',
-            'cp_carryover', 'cp_colony_base', 'cp_mineral_ext', 'cp_scrap', 'cp_upgrades', 'cp_extra_offset'
+            'cp_carryover', 'cp_colony_base', 'cp_mineral_ext', 'cp_scrap', 'cp_upgrades', 'cp_extra_offset',
+            'tp_carryover', 'tp_income', 'tp_expenditures'
         ];
 
         rowsToReset.forEach(rowId => {
@@ -1010,7 +1014,7 @@
                       card.innerHTML = `
                           <strong style='color:${titleColor};'>${techName} Lvl ${nextLvl}</strong><br>
                           <span style='font-size:11px;'>Cost: ${cost} RP</span><br>
-                          <button class='btn btn-danger' style='margin-top:6px; padding:3px 10px; font-size:10px;'
+                          <button class='btn btn-danger' style='margin-top:6px; padding:3px 10px; font-size:10px;' 
                               onclick='removeResearch(${currentSelectedTurn}, "${techName}")'>
                               Cancel Research
                           </button>
@@ -1019,7 +1023,7 @@
                       card.innerHTML = `
                           <strong style='color:#2ec4b6;'>${techName} Lvl ${nextLvl}</strong><br>
                           <span style='font-size:11px;'>Cost: ${cost} RP</span><br>
-                          <button class='btn' style='margin-top:6px; padding:3px 10px; font-size:10px; background-color:#2ec4b6;'
+                          <button class='btn' style='margin-top:6px; padding:3px 10px; font-size:10px; background-color:#2ec4b6;' 
                               ${isFinalized ? 'disabled' : ''}
                               onclick='tryResearchTech("${techName}", ${nextLvl}, ${cost})'>
                               Research (Turn ${currentSelectedTurn})
@@ -1075,7 +1079,7 @@
                 const cost = shipData.cost;
 
                 card.innerHTML = `
-                    <strong
+                    <strong 
                       onclick='handleMobileTooltip(event, "${shipName}")'
                       onmouseenter='showTooltip(event, "${shipName}")'
                       onmousemove='moveTooltip(event)'
@@ -1099,7 +1103,7 @@
                     break;
                 }
                 createdCard++;
-            } 
+            }
         }
     }
 
@@ -1256,7 +1260,7 @@
         }
 
         turnProductions[turn].push({
-            id: prodIdCounter++, 
+            id: prodIdCounter++,
             name: shipName,
             qty: qty,
             costEach: costEach,
@@ -1363,7 +1367,8 @@
         const rowsToExtract = [
             'lp_carryover', 'lp_income', 'lp_maintenance', 'lp_turn_bid', 'lp_placed_colony', 'lp_extra_offset',
             'rp_carryover', 'rp_income', 'rp_extra_offset',
-            'cp_carryover', 'cp_colony_base', 'cp_mineral_ext', 'cp_scrap', 'cp_upgrades', 'cp_extra_offset'
+            'cp_carryover', 'cp_colony_base', 'cp_mineral_ext', 'cp_scrap', 'cp_upgrades', 'cp_extra_offset',
+            'tp_carryover', 'tp_income', 'tp_expenditures'
         ];
 
         for (let t = 1; t <= activeTurns; t++) {
@@ -1373,7 +1378,7 @@
             });
         }
 
-        const exportData = {
+        const exportData = { 
             activeTurns: activeTurns,
             currentSelectedTurn: currentSelectedTurn,
             finalizedTurns: finalizedTurns,
@@ -1420,8 +1425,7 @@
                 Object.assign(startingTechs, importedData.startingTechs || {});
 
                 turnProductions = importedData.turnProductions;
-                
-                // Backwards compatibility with single research schema
+
                 turnResearch = {};
                 if (importedData.turnResearch) {
                     Object.keys(importedData.turnResearch).forEach(k => {
@@ -1488,7 +1492,8 @@
         const rowsToScan = [
             'lp_carryover', 'lp_income', 'lp_maintenance', 'lp_turn_bid', 'lp_placed_colony', 'lp_extra_offset',
             'rp_carryover', 'rp_income', 'rp_extra_offset',
-            'cp_carryover', 'cp_colony_base', 'cp_mineral_ext', 'cp_scrap', 'cp_upgrades', 'cp_extra_offset'
+            'cp_carryover', 'cp_colony_base', 'cp_mineral_ext', 'cp_scrap', 'cp_upgrades', 'cp_extra_offset',
+            'tp_carryover', 'tp_income', 'tp_expenditures'
         ];
 
         for (let t = 1; t <= activeTurns; t++) {
@@ -1497,7 +1502,7 @@
             rowsToScan.forEach(rowId => {
                 const el = document.getElementById(`input-${rowId}-${t}`);
                 if (el) {
-                    const isCarryoverRow = (rowId === 'lp_carryover' || rowId === 'rp_carryover' || rowId === 'cp_carryover');
+                    const isCarryoverRow = (rowId === 'lp_carryover' || rowId === 'rp_carryover' || rowId === 'cp_carryover' || rowId === 'tp_carryover');
                     if (isFinalized) {
                         el.disabled = true;
                         el.style.backgroundColor = '#15151a';
@@ -1548,7 +1553,7 @@
 
             if (t > 1) {
                 const prevRemRp = parseInt(document.getElementById(`rem_rp_hidden_${t-1}`)?.value || 0);
-                setVal('rp_carryover', t, prevRemRp); 
+                setVal('rp_carryover', t, prevRemRp);
             }
 
             const rpCarryover = getVal('rp_carryover', t);
@@ -1626,6 +1631,31 @@
 
             if (finalRemainingCp < 0) {
                 errors.push(`Turn ${t}: Total spent CP exceeds Net Available CP budget by ${Math.abs(finalRemainingCp)} CP.`);
+            }
+
+            if (t > 1) {
+                const prevRemTp = parseInt(document.getElementById(`rem_tp_hidden_${t-1}`)?.value || 0);
+                setVal('tp_carryover', t, prevRemTp);
+            }
+
+            const tpCarryover = getVal('tp_carryover', t);
+            const tpInc = getVal('tp_income', t);
+            const tpExp = getVal('tp_expenditures', t);
+
+            const remainingTp = (tpCarryover + tpInc) - tpExp;
+            setCalcVal('remaining_tp', t, remainingTp);
+
+            let hiddenTpEl = document.getElementById(`rem_tp_hidden_${t}`);
+            if (!hiddenTpEl) {
+                hiddenTpEl = document.createElement('input');
+                hiddenTpEl.type = 'hidden';
+                hiddenTpEl.id = `rem_tp_hidden_${t}`;
+                document.body.appendChild(hiddenTpEl);
+            }
+            hiddenTpEl.value = remainingTp;
+
+            if (remainingTp < 0) {
+                errors.push(`Turn ${t}: Spent TP (${tpExp}) exceeds available TP (${tpCarryover + tpInc}).`);
             }
 
             if (t === currentSelectedTurn) {
